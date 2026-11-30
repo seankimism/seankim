@@ -4,7 +4,7 @@ description: "A CFD comparison of mixing, local shear and calculated surface kLa
 organization: "Independent project"
 parentProject: "bioprocess-modeling"
 publishedDate: "2026-10-31"
-period: "2026–present"
+period: "October 2026"
 tags: ["Shake flasks", "CFD", "Mixing", "Shear", "Oxygen transfer", "Baffle geometry"]
 order: 4
 draft: false
