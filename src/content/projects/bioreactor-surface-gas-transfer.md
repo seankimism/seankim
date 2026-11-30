@@ -17,7 +17,7 @@ I built this model to understand how surface gas transfer changes with reactor s
   <ol>
     <li><a href="#literature-review-headspace-and-surface-gas-transfer">Literature review</a></li>
     <li><a href="#surface-transfer-correlation-and-validation">Correlation model and validation</a></li>
-    <li><a href="#sneak-peek-shake-flask-cfd">Sneak peek: shake-flask CFD</a></li>
+    <li><a href="#shake-flask-cfd">Shake-flask CFD</a></li>
     <li><a href="#references">References</a></li>
   </ol>
 </nav>
@@ -152,20 +152,23 @@ The fit includes ten ambr 15 water measurements, eight 1 L PBS measurements, two
   <figcaption>Predicted and measured surface oxygen transfer for ambr 15 <a href="#ref-2">[2]</a>, 1 L <a href="#ref-7">[7]</a>, 5.4 L <a href="#ref-8">[8]</a> and 40 L <a href="#ref-10">[10]</a>.</figcaption>
 </figure>
 
-## Sneak peek: shake-flask CFD
+## Shake-flask CFD
 
 Headspace plays an important role in gas transfer in small-scale bioreactors, especially shake flasks. Headspace oxygen sets the equilibrium concentration, $c^*$, while $k_La$ describes how readily oxygen transfers into the liquid for a given driving force. The correlation above estimates $k_L$ from vessel-mean dissipation and uses a simplified surface area. In a shake flask, orbital motion changes that area and brings fresh liquid into contact with the headspace.
 
-I’m developing this CFD model to resolve the moving interface and the liquid flow beneath it, so I can explore how shaking speed, orbit and fill affect surface area and mixing. This animation is an early preview of the fluid motion. Coupling that flow to oxygen transport and testing predicted $k_La$ against measurements are next steps.
+To resolve the moving interface and the liquid flow beneath it, I built CFD models of shaken flasks in a separate study. It compares plain and four-baffle models using a stationary initial tracer tag at 60 mL fill and 125 rpm, and it does not yet predict oxygen transfer.
 
-<figure class="xdr-figure">
-  <a href="/gas-transfer/shake_flask_cfd_sneak_peek.gif" target="_blank" rel="noopener noreferrer" aria-label="Open the shake-flask CFD work-in-progress animation at full size">
-    <img src="/gas-transfer/shake_flask_cfd_sneak_peek.gif" alt="Early CFD simulation of liquid moving in an orbitally shaken Erlenmeyer flask, with an isometric view on the left and a central cut view on the right." width="1260" height="740" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>Work in progress: a 250 mL unbaffled flask with 50 mL of water, shaken at 150 rpm on a 25 mm orbit. Isometric view (left) and central cut (right).</figcaption>
-</figure>
-
-The related [shake-flask baffles and mixing study](/projects/shake-flask-baffles-and-mixing/) now compares plain and four-baffle models using a stationary initial tracer tag at 60 mL fill and 125 rpm. It includes paired concentration videos and preliminary whole-volume mixing times; it does not yet predict oxygen transfer.
+<div class="paper-list">
+  <article class="paper-card" id="shake-flask-mixing">
+    <a class="paper-card-figure" href="/projects/shake-flask-baffles-and-mixing/" aria-label="Read the shake-flask baffles and mixing study"><img src="/flask-mixing/duran_poster.jpg" alt="Paired surface tracer-concentration views of the pressed-baffle geometry and its plain control during startup mixing." width="1920" height="1080" loading="lazy" decoding="async" /></a>
+    <div class="paper-card-body">
+      <p class="eyebrow">Shake flasks · CFD · Tracer mixing</p>
+      <h3><a href="/projects/shake-flask-baffles-and-mixing/">Shake-flask baffles and mixing</a></h3>
+      <p>I compared plain and four-baffle 250 mL flask models at matched shaking conditions. Paired concentration videos show startup mixing, alongside preliminary whole-volume mixing times and the current validation limits.</p>
+      <p class="paper-card-links"><a href="/projects/shake-flask-baffles-and-mixing/">Read study →</a></p>
+    </div>
+  </article>
+</div>
 
 ## References
 
