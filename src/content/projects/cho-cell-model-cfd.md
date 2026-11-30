@@ -7,7 +7,7 @@ publishedDate: "2026-11-01"
 period: "November 2026"
 tags: ["Literature review", "CHO", "Mechanistic modeling", "CFD", "Scale-up"]
 order: 5
-draft: false
+draft: true
 ---
 
 <p class="project-lede">Most mechanistic models of Chinese hamster ovary (CHO) cell culture assume a perfectly stirred bioreactor without oxygen limitation and with pH under control <a href="#ref-1">[1]</a>. However, these assumptions become less reliable as bioreactor volume increases, and cells may respond to local conditions that a single probe does not measure. In this review, I examine how CHO kinetic models can represent the local environment and how they can be coupled with computational fluid dynamics (CFD). I focus on reduced approaches that could make repeated culture simulations practical on a laptop; their cost and accuracy still need to be benchmarked for the proposed model.</p>

@@ -278,7 +278,7 @@ I refitted eight coefficients for glucose uptake and lactate production and cons
 
 ## Coupling the NISTCHO model to CFD
 
-I plan to use computational fluid dynamics (CFD) to estimate how liquid moves between regions of the bioreactor. I will use those exchange rates in a compartment model for multi-day fed-batch runs. Before adding the cell kinetics, I will check that the compartments reproduce the CFD tracer histories and compare them with measured mixing where data are available. This approach follows my [literature review on coupling CHO cell models to CFD](/projects/cho-cell-model-cfd/).
+I plan to use computational fluid dynamics (CFD) to estimate how liquid moves between regions of the bioreactor. I will use those exchange rates in a compartment model for multi-day fed-batch runs. Before adding the cell kinetics, I will check that the compartments reproduce the CFD tracer histories and compare them with measured mixing where data are available.
 
 In each compartment, the NISTCHO model will use local glucose, lactate, and dissolved oxygen to calculate rates of growth, nutrient uptake, and lactate production or consumption. The cell rates will feed back into the local species balances. I will compare the compartment model with the well-mixed model under the same feeding and aeration conditions to see when spatial gradients change predictions of viable cell density, viability, or lactate. I also plan to track dissolved oxygen along representative cell trajectories, because the model's hypoxia response depends on how long cells experience low oxygen.
 

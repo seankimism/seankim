@@ -20,9 +20,7 @@ I built these studies around those differences. I compare model predictions with
 <nav class="arc-list" aria-label="Bioprocess modeling themes">
   <div class="arc-row"><span class="arc-number">01</span><div><h3><a href="#temperature-control">Temperature control</a></h3><p>How do metabolic heat, vessel heat loss, and feed additions change heating and cooling requirements?</p></div></div>
   <div class="arc-row"><span class="arc-number">02</span><div><h3><a href="#agitation-and-mixing">Agitation and mixing</a></h3><p>How do power input and mixing time change across vessels, and what does that mean for local temperature gradients?</p></div></div>
-  <div class="arc-row"><span class="arc-number">03</span><div><h3><a href="#headspace-gas-transfer">Headspace gas transfer</a></h3><p>How does surface oxygen transfer change with scale, and how well can a common correlation describe the measurements?</p></div></div>
-  <div class="arc-row"><span class="arc-number">04</span><div><h3><a href="#cho-cell-model-cfd">Cell model and CFD coupling</a></h3><p>How should a CHO cell model respond to the local conditions predicted by CFD, and how can the two be coupled efficiently?</p></div></div>
-</nav>
+  <div class="arc-row"><span class="arc-number">03</span><div><h3><a href="#headspace-gas-transfer">Headspace gas transfer</a></h3><p>How does surface oxygen transfer change with scale, and how well can a common correlation describe the measurements?</p></div></div></nav>
 
 ## Modeling studies
 
@@ -70,19 +68,6 @@ I built these studies around those differences. I compare model predictions with
       <h3><a href="/projects/nistcho-cell-culture-model/">Mechanistic model of NISTCHO fed-batch culture</a></h3>
       <p>I fitted a reduced reaction-network model to published NISTCHO data from spin tubes and ambr reactors. A shared calibration predicted day-5 lactate within 0.18 g/L at both ambr sites. I plan to use the model to test how CFD-derived concentration gradients affect growth and metabolism.</p>
       <p class="paper-card-links"><a href="/projects/nistcho-cell-culture-model/">Read study →</a></p>
-    </div>
-  </article>
-</div>
-
-## Literature reviews
-
-<div class="paper-list">
-  <article class="paper-card no-figure" id="cho-cell-model-cfd">
-    <div class="paper-card-body">
-      <p class="eyebrow">CHO kinetics · Lactate metabolic shift · CFD coupling</p>
-      <h3><a href="/projects/cho-cell-model-cfd/">Coupling CHO cell models to CFD: a literature review</a></h3>
-      <p>I review how CHO kinetic models can respond to dissolved oxygen, pH and pCO₂, with particular attention to the lactate metabolic shift. I also compare approaches for coupling such models to CFD, from frozen flow fields to compartment models and cell lifelines.</p>
-      <p class="paper-card-links"><a href="/projects/cho-cell-model-cfd/">Read review →</a></p>
     </div>
   </article>
 </div>
