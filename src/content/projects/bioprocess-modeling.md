@@ -1,28 +1,21 @@
 ---
 title: "Bioprocess modeling"
-description: "Modeling temperature control, mixing, and gas transfer to understand how the culture environment changes with bioreactor scale."
+description: "Modeling the environment that a bioreactor creates during scale-up and the response of the cells to it, with the aim of coupling the two."
 organization: "Independent project"
 publishedDate: "2026-09-27"
 period: "September 2026–present"
-tags: ["Bioreactors", "Scale-up", "Heat transfer", "Gas transfer"]
+tags: ["Bioreactors", "Scale-up", "Heat transfer", "Gas transfer", "Cell culture"]
 order: -1
 draft: false
 ---
 
-<p class="project-lede">I use models to examine how vessel geometry, operating conditions, and culture demand change the environment cells experience during scale-up. These studies cover temperature control, agitation and mixing, and headspace gas transfer from small-scale vessels to 2,000 L.</p>
+<p class="project-lede">I use models to examine how a cell culture changes with bioreactor scale. One group of studies describes the environment that the vessel creates and a second describes how the cells respond to it, while the planned next step is to couple the two.</p>
 
-## Transport and control across scales
+## The reactor environment
 
 Matching a setpoint at two scales does not mean the cultures experience the same conditions. A larger vessel has different heating and cooling requirements, mixing depends on the impeller and vessel geometry, and the liquid surface contributes more gas transfer per unit volume in smaller vessels.
 
 I built these studies around those differences. I compare model predictions with published measurements where the necessary inputs are available, then use the calculations to examine changes in scale and operating conditions. Each study includes its assumptions, methods, and validation limits.
-
-<nav class="arc-list" aria-label="Bioprocess modeling themes">
-  <div class="arc-row"><span class="arc-number">01</span><div><h3><a href="#temperature-control">Temperature control</a></h3><p>How do metabolic heat, vessel heat loss, and feed additions change heating and cooling requirements?</p></div></div>
-  <div class="arc-row"><span class="arc-number">02</span><div><h3><a href="#agitation-and-mixing">Agitation and mixing</a></h3><p>How do power input and mixing time change across vessels, and what does that mean for local temperature gradients?</p></div></div>
-  <div class="arc-row"><span class="arc-number">03</span><div><h3><a href="#headspace-gas-transfer">Headspace gas transfer</a></h3><p>How does surface oxygen transfer change with scale, and how well can a common correlation describe the measurements?</p></div></div></nav>
-
-## Modeling studies
 
 <div class="paper-list">
   <article class="paper-card" id="temperature-control">
@@ -61,6 +54,13 @@ I built these studies around those differences. I compare model predictions with
       <p class="paper-card-links"><a href="/projects/shake-flask-baffles-and-mixing/">Read study →</a></p>
     </div>
   </article>
+</div>
+
+## The culture response
+
+The reactor models describe the conditions around the cells, but not how the cells respond to them. A cell culture model describes that response through the rates at which cells grow, consume nutrients, and produce byproducts such as lactate. I calibrate the model on a designated set of published cultures and then test it on cultures that it has not seen.
+
+<div class="paper-list">
   <article class="paper-card" id="nistcho-cell-culture-model">
     <a class="paper-card-figure" href="/projects/nistcho-cell-culture-model/" aria-label="Read the NISTCHO cell-culture study"><img src="/cho-model/ambr_combined_parity.svg" alt="Parity plots comparing predicted and measured NISTCHO culture variables in ambr reactors and spin tubes." width="3036" height="1548" loading="lazy" decoding="async" /></a>
     <div class="paper-card-body">
@@ -71,3 +71,7 @@ I built these studies around those differences. I compare model predictions with
     </div>
   </article>
 </div>
+
+## Coupling the two
+
+The reactor and cell culture models are not yet connected. I plan to use computational fluid dynamics (CFD) to estimate how liquid moves between regions of a bioreactor, and to use those exchange rates in a compartment model for multi-day fed-batch runs. In each compartment, the NISTCHO model will then respond to local glucose, lactate, and dissolved oxygen, which will show when spatial gradients change the predicted growth and metabolism. The plan is described in the [NISTCHO study](/projects/nistcho-cell-culture-model/#coupling-the-nistcho-model-to-cfd).
