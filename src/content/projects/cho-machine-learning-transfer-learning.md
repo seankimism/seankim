@@ -7,7 +7,7 @@ publishedDate: "2026-11-26"
 period: "November 2026"
 tags: ["Literature review", "CHO", "Machine learning", "Transfer learning", "Hybrid modeling", "Media optimization", "Raman spectroscopy"]
 order: 7
-draft: false
+draft: true
 ---
 
 <p class="project-lede">Machine learning increasingly appears in the metabolic modeling of Chinese hamster ovary (CHO) cell culture, from hybrid models that learn rates inside material balances to Raman soft sensors that infer metabolite concentrations. Because each new clone, scale or product brings few runs, much of this work aims to transfer knowledge from earlier systems, which is the goal of transfer learning. However, the evidence behind a claim of transfer ranges from reconstructing a run from its own measurements, to forecasting after a stated day, to genuine prediction with fixed parameters. In this review, I survey how machine learning and transfer learning have been applied to CHO metabolic models, to the measurements that feed them and to the design of the media they run on. I keep these kinds of evidence apart throughout.</p>
