@@ -45,6 +45,14 @@ I built these studies around those differences. I compare model predictions with
       <p class="paper-card-links"><a href="/projects/bioreactor-surface-gas-transfer/">Read study →</a></p>
     </div>
   </article>
+  <article class="paper-card no-figure" id="co2-bicarbonate-ph">
+    <div class="paper-card-body">
+      <p class="eyebrow">CO₂ transfer · Bicarbonate · Scale-up</p>
+      <h3><a href="/projects/bioreactor-ph-simulation/">How CO₂ and bicarbonate affect pH in a bioreactor</a></h3>
+      <p>I compared a model of CO₂ and bicarbonate chemistry with published pH measurements in cell-free medium. I then simulated CO₂ sparging with and without an air overlay in the ambr 250, 8 L and 2,000 L vessels at matched power per volume and gas flow per liter. With the overlay on, liquid pCO₂ rose by 9.80 mmHg in the ambr 250 in the first hour after the sparger switched to 10% CO₂, compared to 26.63 mmHg at 8 L and 27.55 mmHg at 2,000 L.</p>
+      <p class="paper-card-links"><a href="/projects/bioreactor-ph-simulation/">Read study →</a></p>
+    </div>
+  </article>
   <article class="paper-card" id="shake-flask-mixing">
     <a class="paper-card-figure" href="/projects/shake-flask-baffles-and-mixing/" aria-label="Read the shake-flask baffles and mixing study"><img src="/flask-mixing/duran_poster.jpg" alt="Paired surface tracer-concentration views of the pressed-baffle geometry and its plain control during startup mixing." width="1920" height="1080" loading="lazy" decoding="async" /></a>
     <div class="paper-card-body">
