@@ -10,6 +10,7 @@ import { VERSION, isModelFigure, watermarkSvg, watermarkPng, watermarkFigures } 
 test('only original modeling figures are included', () => {
   assert.equal(isModelFigure('cho-model/ambr_combined_parity.svg'), true);
   assert.equal(isModelFigure('cho-model/ambr_combined_parity.png'), true);
+  assert.equal(isModelFigure('co2-ph/ambr250_liquid_pco2_overlay.svg'), true);
   assert.equal(isModelFigure('mixing/parity.svg'), true);
   assert.equal(isModelFigure('xdr2000/bench/temperature.png'), true);
   for (const file of ['cornell/paper.png', 'images/sean-kim.jpg', 'favicon.svg',
