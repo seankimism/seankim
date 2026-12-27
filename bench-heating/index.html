@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore media warmup and cell-generated heat in an Applikon 3 L and an AMBR 250, with a rotatable 3D cutaway and thermal playback.">
+  <title>Bench-scale thermal simulation</title>
+  <style>
+    :root{color-scheme:light;--paper:#f8f7f3;--card:#fff;--ink:#23313d;--muted:#68737a;--line:#dce1df;--accent:#176c72;--media:#d84384;--element:#305582;--air:#17816d;--heater-outline:#c44e45}
+    .element-outline{display:inline-block;width:12px;height:9px;border:1.5px solid var(--heater-outline);border-radius:2px;flex-shrink:0}
+    .process-metrics.flow-excluded{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .process-metrics.flow-bolus{grid-template-columns:repeat(4,minmax(0,1fr))}
+    [hidden]{display:none!important}.selectors{grid-template-columns:minmax(145px,.8fr) minmax(235px,1.2fr)!important}.process-panel{border-top:1px solid var(--line);padding:24px 28px}.process-summary{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}.process-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:22px 0}.process-metric-label{font-size:11px;color:var(--muted);margin-bottom:4px}.process-metric-value{font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}.process-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:23px}.process-plot{min-width:0}.process-chart-frame{height:275px;position:relative;margin-top:12px}.plot-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:11px;color:var(--muted);margin-top:10px}.line-swatch{display:inline-block;width:16px;border-top:2px solid currentColor;flex-shrink:0}.line-swatch.dashed{border-top-style:dashed}.plot-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1240px;margin:auto;padding:28px 40px}h1,h2,p{margin:0}h1{font-size:22px;line-height:1.3;letter-spacing:-.025em}h2{font-size:16px;line-height:1.3}button,input,select{font:inherit}button,select{cursor:pointer}button,input,select{-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #1d7e89;outline-offset:4px}.explorer{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 22px #23313d04}.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:24px 28px 19px;border-bottom:1px solid var(--line)}.intro-copy{max-width:410px}.intro-copy p{font-size:12px;color:var(--muted);margin-top:7px}.selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:390px}.selector label{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.selector select{display:block;width:100%;min-height:40px;border:1px solid #bac9c3;border-radius:7px;background:#fff;color:var(--ink);font-size:13px;padding:8px 28px 8px 10px}.scenario-note{font-size:12px;color:var(--muted);padding:13px 28px 0;min-height:35px}.visuals{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.vessel-panel{position:relative;min-width:0;padding:0 14px}.vessel-canvas{display:block;width:100%;height:445px;touch-action:none;cursor:grab}.vessel-canvas.dragging{cursor:grabbing}.vessel-canvas:focus-visible{outline-offset:-5px;border-radius:10px}.view-help{display:flex;justify-content:center;align-items:center;gap:12px;font-size:11px;color:var(--muted)}.text-button{border:0;background:transparent;color:var(--accent);font-size:11px;padding:5px;text-decoration:underline;text-underline-offset:3px}.material-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;color:var(--muted);font-size:11px;padding:8px 8px 3px}.legend-item{display:inline-flex;align-items:center;gap:6px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}.media{background:var(--media)}.element{background:var(--element)}.air{background:var(--air)}.wall{background:#91b4b4}.temperature-key{width:min(235px,90%);margin:10px auto 12px;font-size:10px;color:var(--muted)}.temperature-key .bar{height:7px;border-radius:4px;background:linear-gradient(90deg,#3b63a4,#46a9b0,#d6d89d,#edab58,#be4735)}.key-labels{display:flex;justify-content:space-between;margin-top:3px;gap:8px}.heat-path{text-align:center;font-size:11px;color:var(--muted);margin:0 10px 19px}.chart-panel{display:flex;flex-direction:column;min-width:0;padding:22px 28px 17px 6px}.live-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 10px}.live-value-label{display:flex;align-items:center;gap:5px;font-size:11px;line-height:1.3;color:var(--muted);min-height:29px}.live-value{font-size:28px;line-height:1.3;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.unit{font-size:12px;color:var(--muted);letter-spacing:0}.power-note{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11px;color:var(--muted)}.power-note output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.chart-frame{position:relative;flex:1;min-height:265px;margin-top:16px}.chart{position:absolute;inset:0;display:block;width:100%;height:100%}.target-note{font-size:12px;line-height:1.55;color:var(--muted);border-left:2px solid #a1b1ad;padding-left:11px;margin:14px 0 3px;min-height:38px}.target-note strong{color:var(--ink);font-weight:600}.timeline{border-top:1px solid var(--line);background:#fcfcfa;padding:19px 28px 20px;display:grid;grid-template-columns:92px minmax(0,1fr) 108px;gap:22px;align-items:center}.play-button{height:41px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px}.play-button svg{width:13px;height:13px;fill:currentColor}.slider-label{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;gap:12px}.slider-label span{font-size:11px;color:var(--muted)}.time-range{appearance:none;-webkit-appearance:none;display:block;width:100%;height:5px;margin:12px 0;background:linear-gradient(to right,var(--accent) 0%,var(--accent) var(--progress,0%),#dce3df var(--progress,0%),#dce3df 100%);border-radius:6px;cursor:pointer}.time-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;background:var(--accent);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--accent)}.time-range::-moz-range-thumb{width:10px;height:10px;background:var(--accent);border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--accent)}.slider-ends{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.time-readout{text-align:right;line-height:1.3;font-variant-numeric:tabular-nums}.time-readout output{display:block;font-size:22px;white-space:nowrap;letter-spacing:-.03em}.time-readout small{font-size:11px;color:var(--muted)}.caption{font-size:11px;line-height:1.65;color:var(--muted);margin:13px 2px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.error-message{padding:20px;background:#fff0ec;color:#7d3427;border-radius:10px;margin:20px}.error-message[hidden]{display:none}
+    @media(max-width:1050px){main{padding:24px}.intro{flex-direction:column;gap:17px}.intro-copy{max-width:none}.selectors{width:100%;min-width:0}.vessel-canvas{height:430px}.chart-panel{padding-right:20px}.live-value{font-size:25px}}
+    @media(max-width:720px){main{padding:18px 12px}.intro{padding:20px}.scenario-note{padding:12px 20px 0}.visuals{grid-template-columns:1fr}.vessel-panel{padding:0 10px}.vessel-canvas{height:400px}.chart-panel{padding:21px 20px;border-top:1px solid var(--line)}.live-values{margin-top:17px}.live-value{font-size:27px}.live-value-label{min-height:28px}.chart-frame{min-height:280px}.timeline{grid-template-columns:80px minmax(0,1fr);gap:10px 15px;padding:17px 20px}.play-button{grid-column:1;grid-row:1}.time-readout{grid-column:2;grid-row:1;display:flex;align-items:baseline;justify-content:flex-end;gap:8px}.time-readout output{font-size:21px}.slider-block{grid-column:1 / -1;grid-row:2}.slider-label span{font-size:10px}.caption{margin:12px 6px 0}}
+    @media(max-width:390px){.selectors{grid-template-columns:1fr;gap:10px}.vessel-canvas{height:370px}.live-value{font-size:24px}.chart-panel{padding-left:16px;padding-right:16px}.view-help{gap:8px;font-size:10px}}
+    @media(max-width:900px){.process-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.process-plots{gap:18px}.selectors{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}}@media(max-width:720px){.process-panel{padding:22px 20px}.process-plots{grid-template-columns:1fr;gap:25px}.process-metrics{gap:15px 8px}.process-metric-value{font-size:19px}}@media(max-width:490px){.selectors{grid-template-columns:1fr!important}.process-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:720px){.process-metrics.flow-bolus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .intro .selectors{width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .process-plots{grid-template-columns:minmax(0,1fr)}
+    @media(max-width:490px){.intro .selectors{grid-template-columns:1fr!important}}
+  </style>
+</head>
+<body>
+  <main data-ready="false">
+    <section class="explorer" aria-label="Interactive bench-scale thermal simulation">
+      <div class="intro">
+        <div class="selectors">
+          <div class="selector"><label for="vessel-select">Vessel</label><select id="vessel-select"></select></div>
+          <div class="selector"><label for="mode-select">Scenario</label><select id="mode-select"><option value="controlled">Temperature control warmup</option><option value="fed_batch_cold_feed">Fed-batch with cells, 4 °C feed boluses</option><option value="fed_batch_warm_feed">Fed-batch with cells, 20 °C feed boluses</option><option value="perfusion">Perfusion with cells</option></select></div>
+        </div>
+      </div>
+      <p class="scenario-note" id="scenario-note" role="status" aria-live="polite"></p>
+      <div class="visuals">
+        <div class="vessel-panel">
+          <canvas id="vessel" class="vessel-canvas" tabindex="0" aria-label="Rotatable 3D cutaway of a bench bioreactor. Drag or use arrow keys to rotate; Home resets the view.">The 3D view shows media, headspace, a temperature-colored vessel wall, and the external heating element. Current temperatures are also provided as text.</canvas>
+          <div class="view-help"><span>Drag to turn &middot; arrow keys also work</span><button type="button" class="text-button" id="reset-view">Reset view</button></div>
+          <div class="material-legend" aria-label="Vessel components">
+            <span class="legend-item"><i class="dot media"></i>Media</span><span class="legend-item"><i class="dot air"></i>Headspace</span><span class="legend-item"><i class="dot wall"></i><span id="wall-label"></span></span>
+            <span class="legend-item"><i class="element-outline" aria-hidden="true"></i><span id="element-outline-label"></span></span>
+          </div>
+          <div class="temperature-key"><div class="bar"></div><div class="key-labels"><span id="color-min"></span><span>Wall &amp; element temperature</span><span id="color-max"></span></div></div>
+          <p class="heat-path" id="heat-path"></p>
+        </div>
+        <div class="chart-panel">
+          <h2 id="chart-heading">Temperature over time</h2>
+          <div class="live-values" aria-label="Temperatures at the selected time">
+            <div><p class="live-value-label"><i class="dot media"></i>Media</p><p class="live-value"><span id="media-value"></span><span class="unit"> &deg;C</span></p></div>
+            <div><p class="live-value-label"><i class="dot element"></i><span id="element-label"></span></p><p class="live-value"><span id="element-value"></span><span class="unit"> &deg;C</span></p></div>
+            <div><p class="live-value-label"><i class="dot air"></i>Headspace air</p><p class="live-value"><span id="air-value"></span><span class="unit"> &deg;C</span></p></div>
+          </div>
+          <p class="power-note"><span>Element power</span><output id="power-value"></output><span id="power-state"></span></p>
+          <div class="chart-frame"><svg id="temperature-chart" class="chart" viewBox="0 0 490 320" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Media, heating element, and headspace temperature over time</title><desc id="chart-description">The dashed horizontal line marks the media target. The vertical cursor follows the time slider. Current values are also shown above the chart.</desc><g id="chart-content"></g></svg></div>
+          <p class="target-note" id="target-note"></p>
+        </div>
+      </div>
+      <div class="timeline">
+        <button type="button" id="play" class="play-button" aria-label="Play the temperature simulation"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="play-icon" d="M3 1.5L12 7 3 12.5Z"/></svg><span id="play-label">Play</span></button>
+        <div class="slider-block"><label for="time" class="slider-label">Move through time <span id="replay-description">45-second replay</span></label><input id="time" class="time-range" type="range" min="0" max="1" step="1" value="0"><div class="slider-ends"><span>Start</span><span id="timeline-end"></span></div></div>
+        <div class="time-readout"><output id="elapsed" for="time">0:00:00</output><small>elapsed</small></div>
+      </div>
+      <section id="process-panel" class="process-panel" aria-label="Culture heat and temperature control" hidden>
+        <div id="process-metrics" class="process-metrics" aria-label="Culture conditions at the selected time">
+          <div><p class="process-metric-label">Cell heat</p><p class="process-metric-value"><output id="cell-heat-value"></output><span class="unit" id="cell-heat-unit"> W</span></p></div>
+          <div><p class="process-metric-label">Viable cell density</p><p class="process-metric-value"><output id="vcd-value"></output><span class="unit"> M/mL</span></p></div>
+          <div><p id="culture-volume-label" class="process-metric-label">Culture volume</p><p class="process-metric-value"><output id="culture-volume-value"></output><span class="unit" id="culture-volume-unit"> L</span></p></div>
+          <div id="feed-added-metric" hidden><p class="process-metric-label">Feed added</p><p class="process-metric-value"><output id="feed-added-value"></output><span class="unit" id="feed-added-unit"> mL</span></p></div>
+          <div id="inlet-flow-metric"><p class="process-metric-label" id="inlet-flow-label">Inlet flow</p><p class="process-metric-value"><output id="inlet-flow-value"></output><span class="unit"> L/day</span></p></div>
+          <div id="outlet-flow-metric"><p class="process-metric-label">Outlet flow</p><p class="process-metric-value"><output id="outlet-flow-value"></output><span class="unit"> L/day</span></p></div>
+          <div id="flow-heat-metric"><p class="process-metric-label">Net flow heat</p><p class="process-metric-value"><output id="flow-heat-value"></output><span class="unit"> W</span></p></div>
+        </div>
+        <p id="process-summary" class="process-summary"></p>
+        <div class="process-plots">
+          <div class="process-plot"><h2>Heat load and temperature control</h2><div class="plot-legend"><span class="legend-item"><i class="line-swatch" style="color:#be7030"></i>Cell heat</span><span class="legend-item"><i class="line-swatch" style="color:#305582"></i>Heater / cooler</span><span id="flow-heat-legend" class="legend-item"><i class="line-swatch dashed" style="color:#17816d"></i>Net flow heat</span></div><div class="process-chart-frame"><svg id="heat-chart" class="chart" role="img" aria-labelledby="heat-chart-title heat-chart-desc"><title id="heat-chart-title">Cell heat, heater or cooler power, and net flow heat over culture time</title><desc id="heat-chart-desc">Positive power adds heat; negative power removes heat. The vertical cursor follows the time slider.</desc><g id="heat-chart-content"></g></svg></div><p id="heat-plot-note" class="plot-note">Positive power adds heat; negative power removes heat. Net flow heat includes the thermal effect of inlet and outlet streams.</p></div>
+        </div>
+      </section>
+      <p id="live-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+      <button id="retry-scenario" class="text-button" type="button" hidden>Try this scenario again</button>
+    </section>
+    <noscript><p class="error-message">JavaScript is needed for interactive temperature playback.</p></noscript>
+  </main>
+  <script type="application/json" id="model-data">{"default_mode":"fed_batch_cold_feed","default_vessel":"applikon3l","schema_version":2,"version":"652cc3097da430a1c132c1269b18addd25506523fa5a060f279472f29485c46d","vessels":[{"bands":[{"lower_m":0.0,"radius_lower_m":0.0,"radius_upper_m":0.04361271157359106,"upper_m":0.005},{"lower_m":0.005,"radius_lower_m":0.04361271157359106,"radius_upper_m":0.056916096693097454,"upper_m":0.01},{"lower_m":0.01,"radius_lower_m":0.056916096693097454,"radius_upper_m":0.06334130055445912,"upper_m":0.015},{"lower_m":0.015,"radius_lower_m":0.06334130055445912,"radius_upper_m":0.065,"upper_m":0.019341552305502274},{"lower_m":0.019341552305502274,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.02},{"lower_m":0.02,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.025},{"lower_m":0.025,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.03},{"lower_m":0.03,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.035},{"lower_m":0.035,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.04},{"lower_m":0.04,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.045},{"lower_m":0.045,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.05},{"lower_m":0.05,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.05500000000000001},{"lower_m":0.05500000000000001,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.06},{"lower_m":0.06,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.065},{"lower_m":0.065,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.07},{"lower_m":0.07,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.075},{"lower_m":0.075,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.08},{"lower_m":0.08,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.085},{"lower_m":0.085,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.09000000000000001},{"lower_m":0.09000000000000001,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.095},{"lower_m":0.095,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.1},{"lower_m":0.1,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.10500000000000001},{"lower_m":0.10500000000000001,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.11},{"lower_m":0.11,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.115},{"lower_m":0.115,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.12000000000000001},{"lower_m":0.12000000000000001,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.125},{"lower_m":0.125,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.13},{"lower_m":0.13,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.135},{"lower_m":0.135,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.13999999999999999},{"lower_m":0.13999999999999999,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.145},{"lower_m":0.145,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.15},{"lower_m":0.15,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.155},{"lower_m":0.155,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.15712642016516695},{"lower_m":0.15712642016516695,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.16212642016516696},{"lower_m":0.16212642016516696,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.16712642016516696},{"lower_m":0.16712642016516696,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.17},{"lower_m":0.17,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.17500000000000002},{"lower_m":0.17500000000000002,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.18000000000000002},{"lower_m":0.18000000000000002,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.185},{"lower_m":0.185,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.19},{"lower_m":0.19,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.195},{"lower_m":0.195,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.2},{"lower_m":0.2,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.20500000000000002},{"lower_m":0.20500000000000002,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.21000000000000002},{"lower_m":0.21000000000000002,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.21500000000000002},{"lower_m":0.21500000000000002,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.22000000000000003},{"lower_m":0.22000000000000003,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.225},{"lower_m":0.225,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.23},{"lower_m":0.23,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.23500000000000001},{"lower_m":0.23500000000000001,"radius_lower_m":0.065,"radius_upper_m":0.065,"upper_m":0.24}],"element_name":"heating blanket","geometry":{"bottom_head_depth_m":0.019341552305502274,"cylinder_height_m":0.22065844769449772,"heated_lower_m":0.02,"heated_upper_m":0.17,"liquid_height_m":0.15712642016516695,"radius_m":0.065,"top_head_depth_m":0.0,"total_height_m":0.24},"id":"applikon3l","scenarios":{"controlled":{"bytes":116081,"frames":1441,"json_bytes":623336,"json_sha256":"fd02411d76a3c04e1213da4290df329c897f198a6fc445b8b3c0e81d0d3cb120","path":"results/fd02411d76a3c04e1213da4290df329c897f198a6fc445b8b3c0e81d0d3cb120.json.gz","sha256":"75512d50193fa5491f4544d311647684c56277531a3c2561266fe2129ef30214"},"fed_batch_cold_feed":{"bytes":89428,"frames":1405,"json_bytes":697791,"json_sha256":"9fb7e91540e4ab45a8f89556ccaecc5935cff87b8b5d536480e7d5fdcd41165a","path":"results/9fb7e91540e4ab45a8f89556ccaecc5935cff87b8b5d536480e7d5fdcd41165a.json.gz","sha256":"6e9a91672a902ab68fe2ea8db97b31d590df84c927e3fa3aeddc02eee8fc3d70"},"fed_batch_warm_feed":{"bytes":88744,"frames":1405,"json_bytes":697776,"json_sha256":"d8de95127b74f8f3e992bd4dc6beff6b90bdd1aa9582280b07a68fe7e4bae220","path":"results/d8de95127b74f8f3e992bd4dc6beff6b90bdd1aa9582280b07a68fe7e4bae220.json.gz","sha256":"c16f42451f773829431e17b8e9fcecc67069124dce38ee0278556f35cfc0d9a1"},"perfusion":{"bytes":271547,"frames":2689,"json_bytes":1319662,"json_sha256":"2ad36cb4380864cd70ee9fa7a08638c4261855a71516c11b3695ca341c4d2bb8","path":"results/2ad36cb4380864cd70ee9fa7a08638c4261855a71516c11b3695ca341c4d2bb8.json.gz","sha256":"ff27ba0dde0a3175af6bb0bc4c3c040dc5c8febd925016e2c01b27c307731a3c"}},"title":"Applikon 3 L glass vessel","volume_l":2.0,"wall_material":"borosilicate glass"},{"bands":[{"lower_m":0.0,"radius_lower_m":0.023917527249452175,"radius_upper_m":0.024850742868037207,"upper_m":9.607359798384785e-05},{"lower_m":9.607359798384785e-05,"radius_lower_m":0.024850742868037207,"radius_upper_m":0.02574809553375336,"upper_m":0.0003806023374435663},{"lower_m":0.0003806023374435663,"radius_lower_m":0.02574809553375336,"radius_upper_m":0.026575100486898342,"upper_m":0.0008426519384872738},{"lower_m":0.0008426519384872738,"radius_lower_m":0.026575100486898342,"radius_upper_m":0.02729997639091251,"upper_m":0.0014644660940672622},{"lower_m":0.0014644660940672622,"radius_lower_m":0.02729997639091251,"radius_upper_m":0.027894866671319688,"upper_m":0.0022221488349019884},{"lower_m":0.0022221488349019884,"radius_lower_m":0.027894866671319688,"radius_upper_m":0.028336910028262146,"upper_m":0.003086582838174551},{"lower_m":0.003086582838174551,"radius_lower_m":0.028336910028262146,"radius_upper_m":0.028609118983433348,"upper_m":0.004024548389919358},{"lower_m":0.004024548389919358,"radius_lower_m":0.028609118983433348,"radius_upper_m":0.028701032699342613,"upper_m":0.004999999999999999},{"lower_m":0.004999999999999999,"radius_lower_m":0.028701032699342613,"radius_upper_m":0.02878214431349293,"upper_m":0.0075},{"lower_m":0.0075,"radius_lower_m":0.02878214431349293,"radius_upper_m":0.028863255927643244,"upper_m":0.009999999999999998},{"lower_m":0.009999999999999998,"radius_lower_m":0.028863255927643244,"radius_upper_m":0.028944367541793563,"upper_m":0.012499999999999999},{"lower_m":0.012499999999999999,"radius_lower_m":0.028944367541793563,"radius_upper_m":0.029025479155943876,"upper_m":0.015},{"lower_m":0.015,"radius_lower_m":0.029025479155943876,"radius_upper_m":0.02910659077009419,"upper_m":0.0175},{"lower_m":0.0175,"radius_lower_m":0.02910659077009419,"radius_upper_m":0.029187702384244507,"upper_m":0.019999999999999997},{"lower_m":0.019999999999999997,"radius_lower_m":0.029187702384244507,"radius_upper_m":0.029268813998394826,"upper_m":0.0225},{"lower_m":0.0225,"radius_lower_m":0.029268813998394826,"radius_upper_m":0.02934992561254514,"upper_m":0.025},{"lower_m":0.025,"radius_lower_m":0.02934992561254514,"radius_upper_m":0.029431037226695458,"upper_m":0.027499999999999997},{"lower_m":0.027499999999999997,"radius_lower_m":0.029431037226695458,"radius_upper_m":0.02951214884084577,"upper_m":0.03},{"lower_m":0.03,"radius_lower_m":0.02951214884084577,"radius_upper_m":0.029593260454996086,"upper_m":0.0325},{"lower_m":0.0325,"radius_lower_m":0.029593260454996086,"radius_upper_m":0.029674372069146405,"upper_m":0.034999999999999996},{"lower_m":0.034999999999999996,"radius_lower_m":0.029674372069146405,"radius_upper_m":0.029755483683296724,"upper_m":0.0375},{"lower_m":0.0375,"radius_lower_m":0.029755483683296724,"radius_upper_m":0.02983659529744704,"upper_m":0.04},{"lower_m":0.04,"radius_lower_m":0.02983659529744704,"radius_upper_m":0.029917706911597352,"upper_m":0.042499999999999996},{"lower_m":0.042499999999999996,"radius_lower_m":0.029917706911597352,"radius_upper_m":0.02999881852574767,"upper_m":0.045},{"lower_m":0.045,"radius_lower_m":0.02999881852574767,"radius_upper_m":0.030079930139897987,"upper_m":0.0475},{"lower_m":0.0475,"radius_lower_m":0.030079930139897987,"radius_upper_m":0.030161041754048303,"upper_m":0.049999999999999996},{"lower_m":0.049999999999999996,"radius_lower_m":0.030161041754048303,"radius_upper_m":0.030242153368198618,"upper_m":0.0525},{"lower_m":0.0525,"radius_lower_m":0.030242153368198618,"radius_upper_m":0.030323264982348934,"upper_m":0.055},{"lower_m":0.055,"radius_lower_m":0.030323264982348934,"radius_upper_m":0.03040437659649925,"upper_m":0.057499999999999996},{"lower_m":0.057499999999999996,"radius_lower_m":0.03040437659649925,"radius_upper_m":0.030485488210649565,"upper_m":0.06},{"lower_m":0.06,"radius_lower_m":0.030485488210649565,"radius_upper_m":0.03056659982479988,"upper_m":0.0625},{"lower_m":0.0625,"radius_lower_m":0.03056659982479988,"radius_upper_m":0.030647711438950197,"upper_m":0.065},{"lower_m":0.065,"radius_lower_m":0.030647711438950197,"radius_upper_m":0.030728823053100512,"upper_m":0.0675},{"lower_m":0.0675,"radius_lower_m":0.030728823053100512,"radius_upper_m":0.030809934667250828,"upper_m":0.07},{"lower_m":0.07,"radius_lower_m":0.030809934667250828,"radius_upper_m":0.030886953566315926,"upper_m":0.07237385545436079},{"lower_m":0.07237385545436079,"radius_lower_m":0.030886953566315926,"radius_upper_m":0.030968065180466242,"upper_m":0.07487385545436079},{"lower_m":0.07487385545436079,"radius_lower_m":0.030968065180466242,"radius_upper_m":0.031049176794616558,"upper_m":0.07737385545436079},{"lower_m":0.07737385545436079,"radius_lower_m":0.031049176794616558,"radius_upper_m":0.03113028840876687,"upper_m":0.07987385545436079},{"lower_m":0.07987385545436079,"radius_lower_m":0.03113028840876687,"radius_upper_m":0.031211400022917186,"upper_m":0.08237385545436078},{"lower_m":0.08237385545436078,"radius_lower_m":0.031211400022917186,"radius_upper_m":0.031292511637067505,"upper_m":0.08487385545436078},{"lower_m":0.08487385545436078,"radius_lower_m":0.031292511637067505,"radius_upper_m":0.03137362325121782,"upper_m":0.08737385545436079},{"lower_m":0.08737385545436079,"radius_lower_m":0.03137362325121782,"radius_upper_m":0.031454734865368136,"upper_m":0.08987385545436079},{"lower_m":0.08987385545436079,"radius_lower_m":0.031454734865368136,"radius_upper_m":0.03145882758045336,"upper_m":0.09},{"lower_m":0.09,"radius_lower_m":0.03145882758045336,"radius_upper_m":0.03153993919460367,"upper_m":0.0925},{"lower_m":0.0925,"radius_lower_m":0.03153993919460367,"radius_upper_m":0.031621050808753985,"upper_m":0.095},{"lower_m":0.095,"radius_lower_m":0.031621050808753985,"radius_upper_m":0.0317021624229043,"upper_m":0.0975},{"lower_m":0.0975,"radius_lower_m":0.0317021624229043,"radius_upper_m":0.031783274037054624,"upper_m":0.09999999999999999},{"lower_m":0.09999999999999999,"radius_lower_m":0.031783274037054624,"radius_upper_m":0.03186438565120494,"upper_m":0.1025},{"lower_m":0.1025,"radius_lower_m":0.03186438565120494,"radius_upper_m":0.031945497265355255,"upper_m":0.105},{"lower_m":0.105,"radius_lower_m":0.031945497265355255,"radius_upper_m":0.03202660887950557,"upper_m":0.1075},{"lower_m":0.1075,"radius_lower_m":0.03202660887950557,"radius_upper_m":0.032107720493655886,"upper_m":0.11},{"lower_m":0.11,"radius_lower_m":0.032107720493655886,"radius_upper_m":0.0321888321078062,"upper_m":0.11249999999999999},{"lower_m":0.11249999999999999,"radius_lower_m":0.0321888321078062,"radius_upper_m":0.03226994372195652,"upper_m":0.11499999999999999},{"lower_m":0.11499999999999999,"radius_lower_m":0.03226994372195652,"radius_upper_m":0.03235105533610683,"upper_m":0.1175},{"lower_m":0.1175,"radius_lower_m":0.03235105533610683,"radius_upper_m":0.03243216695025715,"upper_m":0.12}],"element_name":"holder block","geometry":{"bottom_head_depth_m":0.0,"cylinder_height_m":0.0,"heated_lower_m":0.0,"heated_upper_m":0.09,"liquid_height_m":0.07237385545436079,"profile_points_m":[[0.0,0.023917527249452175],[9.607359798384785e-05,0.024850742868037207],[0.0003806023374435663,0.02574809553375336],[0.0008426519384872738,0.026575100486898342],[0.0014644660940672622,0.02729997639091251],[0.0022221488349019884,0.027894866671319688],[0.003086582838174551,0.028336910028262146],[0.004024548389919358,0.028609118983433348],[0.004999999999999999,0.028701032699342613],[0.12,0.03243216695025715]],"radius_m":0.03243216695025715,"top_head_depth_m":0.0,"total_height_m":0.12},"id":"ambr250","scenarios":{"controlled":{"bytes":59021,"frames":721,"json_bytes":341513,"json_sha256":"bd5286d8b7302041ebbbe8142cbc595c9ad6407c3ff9a8d5ef98f2fd1c421ab7","path":"results/bd5286d8b7302041ebbbe8142cbc595c9ad6407c3ff9a8d5ef98f2fd1c421ab7.json.gz","sha256":"5fcede7815ba645ee1ac28787cac47f3a07a8b38a8cbcb8bfc039663233a7747"},"fed_batch_cold_feed":{"bytes":75674,"frames":1405,"json_bytes":758334,"json_sha256":"60fc46020e41582afda8c78974a431bdd51b0f9196236eb63791d65f6e02d6db","path":"results/60fc46020e41582afda8c78974a431bdd51b0f9196236eb63791d65f6e02d6db.json.gz","sha256":"7a93fe9d5829e52759c4d605dfb28f69b8961f93b5757c7f8107ceb9e32f986a"},"fed_batch_warm_feed":{"bytes":73385,"frames":1405,"json_bytes":758485,"json_sha256":"8e46adcc81e07546edbdee20ce04e61e3543b35b05e32ab51d00cc21e11d8be6","path":"results/8e46adcc81e07546edbdee20ce04e61e3543b35b05e32ab51d00cc21e11d8be6.json.gz","sha256":"8d3a92b96b0d9479ca872cb395a28b3e7176fd4a9fb1d64d4dc2e773ddb9b25d"},"perfusion":{"bytes":183924,"frames":2689,"json_bytes":1427411,"json_sha256":"45a1bfea208edaa61503551e188449eec59521bcbf6bc8efab07040225cde858","path":"results/45a1bfea208edaa61503551e188449eec59521bcbf6bc8efab07040225cde858.json.gz","sha256":"7cc305e75c43646e36fa0f25acdb8de0815f63dc3a280bb88cf2755bb9549e83"}},"title":"ambr 250 vessel","volume_l":0.2,"wall_material":"polycarbonate"},{"bands":[{"lower_m":0.0,"radius_lower_m":0.0,"radius_upper_m":0.20285793095770863,"upper_m":0.015},{"lower_m":0.015,"radius_lower_m":0.20285793095770863,"radius_upper_m":0.28264564095861316,"upper_m":0.03},{"lower_m":0.03,"radius_lower_m":0.28264564095861316,"radius_upper_m":0.3408983053659674,"upper_m":0.045},{"lower_m":0.045,"radius_lower_m":0.3408983053659674,"radius_upper_m":0.387454034561381,"upper_m":0.06},{"lower_m":0.06,"radius_lower_m":0.387454034561381,"radius_upper_m":0.4261636789338288,"upper_m":0.075},{"lower_m":0.075,"radius_lower_m":0.4261636789338288,"radius_upper_m":0.4590165701093584,"upper_m":0.09},{"lower_m":0.09,"radius_lower_m":0.4590165701093584,"radius_upper_m":0.4871989532783541,"upper_m":0.105},{"lower_m":0.105,"radius_lower_m":0.4871989532783541,"radius_upper_m":0.5114834372334148,"upper_m":0.12},{"lower_m":0.12,"radius_lower_m":0.5114834372334148,"radius_upper_m":0.5324036730721469,"upper_m":0.135},{"lower_m":0.135,"radius_lower_m":0.5324036730721469,"radius_upper_m":0.550343450660893,"upper_m":0.15},{"lower_m":0.15,"radius_lower_m":0.550343450660893,"radius_upper_m":0.5655864516747058,"upper_m":0.16499999999999998},{"lower_m":0.16499999999999998,"radius_lower_m":0.5655864516747058,"radius_upper_m":0.5783459457786925,"upper_m":0.18},{"lower_m":0.18,"radius_lower_m":0.5783459457786925,"radius_upper_m":0.588783414956074,"upper_m":0.195},{"lower_m":0.195,"radius_lower_m":0.588783414956074,"radius_upper_m":0.5970206566811931,"upper_m":0.21},{"lower_m":0.21,"radius_lower_m":0.5970206566811931,"radius_upper_m":0.6031478237785243,"upper_m":0.22499999999999998},{"lower_m":0.22499999999999998,"radius_lower_m":0.6031478237785243,"radius_upper_m":0.6072287939496257,"upper_m":0.24},{"lower_m":0.24,"radius_lower_m":0.6072287939496257,"radius_upper_m":0.6093046833254151,"upper_m":0.255},{"lower_m":0.255,"radius_lower_m":0.6093046833254151,"radius_upper_m":0.6095999999999999,"upper_m":0.2631913505469132},{"lower_m":0.2631913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.27819135054691324},{"lower_m":0.27819135054691324,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.29319135054691325},{"lower_m":0.29319135054691325,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.3081913505469132},{"lower_m":0.3081913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.3231913505469132},{"lower_m":0.3231913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.33819135054691324},{"lower_m":0.33819135054691324,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.3531913505469132},{"lower_m":0.3531913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.3681913505469132},{"lower_m":0.3681913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.3831913505469132},{"lower_m":0.3831913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.39819135054691324},{"lower_m":0.39819135054691324,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.41319135054691325},{"lower_m":0.41319135054691325,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.4281913505469132},{"lower_m":0.4281913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.4431913505469132},{"lower_m":0.4431913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.45819135054691323},{"lower_m":0.45819135054691323,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.4731913505469132},{"lower_m":0.4731913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.4881913505469132},{"lower_m":0.4881913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.5031913505469132},{"lower_m":0.5031913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.5181913505469132},{"lower_m":0.5181913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.5331913505469132},{"lower_m":0.5331913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.5481913505469131},{"lower_m":0.5481913505469131,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.5631913505469133},{"lower_m":0.5631913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.5781913505469132},{"lower_m":0.5781913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.5931913505469132},{"lower_m":0.5931913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.6081913505469132},{"lower_m":0.6081913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.6231913505469132},{"lower_m":0.6231913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.6381913505469132},{"lower_m":0.6381913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.6531913505469132},{"lower_m":0.6531913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.6681913505469133},{"lower_m":0.6681913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.6831913505469132},{"lower_m":0.6831913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.6981913505469133},{"lower_m":0.6981913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.7131913505469132},{"lower_m":0.7131913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.7281913505469132},{"lower_m":0.7281913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.7431913505469132},{"lower_m":0.7431913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.7581913505469132},{"lower_m":0.7581913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.7731913505469132},{"lower_m":0.7731913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.7881913505469132},{"lower_m":0.7881913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.8031913505469133},{"lower_m":0.8031913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.8181913505469132},{"lower_m":0.8181913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.8331913505469132},{"lower_m":0.8331913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.8481913505469132},{"lower_m":0.8481913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.8631913505469132},{"lower_m":0.8631913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.8781913505469132},{"lower_m":0.8781913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.8931913505469132},{"lower_m":0.8931913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.9081913505469132},{"lower_m":0.9081913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.9231913505469131},{"lower_m":0.9231913505469131,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.9381913505469132},{"lower_m":0.9381913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.9531913505469132},{"lower_m":0.9531913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.9681913505469132},{"lower_m":0.9681913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.9831913505469132},{"lower_m":0.9831913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":0.9981913505469132},{"lower_m":0.9981913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.0131913505469132},{"lower_m":1.0131913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.0281913505469134},{"lower_m":1.0281913505469134,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.0431913505469133},{"lower_m":1.0431913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.0581913505469132},{"lower_m":1.0581913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.0731913505469133},{"lower_m":1.0731913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.0881913505469132},{"lower_m":1.0881913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.103191350546913},{"lower_m":1.103191350546913,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.1181913505469132},{"lower_m":1.1181913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.1331913505469133},{"lower_m":1.1331913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.1481913505469132},{"lower_m":1.1481913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.1631913505469131},{"lower_m":1.1631913505469131,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.1781913505469133},{"lower_m":1.1781913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.1931913505469132},{"lower_m":1.1931913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.208191350546913},{"lower_m":1.208191350546913,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.2231913505469132},{"lower_m":1.2231913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.2381913505469133},{"lower_m":1.2381913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.2531913505469132},{"lower_m":1.2531913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.2681913505469131},{"lower_m":1.2681913505469131,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.2831913505469132},{"lower_m":1.2831913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.2981913505469131},{"lower_m":1.2981913505469131,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.3131913505469133},{"lower_m":1.3131913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.3281913505469132},{"lower_m":1.3281913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.3431913505469133},{"lower_m":1.3431913505469133,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.3581913505469132},{"lower_m":1.3581913505469132,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.3725776125455762},{"lower_m":1.3725776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.387577612545576},{"lower_m":1.387577612545576,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.4025776125455762},{"lower_m":1.4025776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.4175776125455761},{"lower_m":1.4175776125455761,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.4325776125455763},{"lower_m":1.4325776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.4475776125455762},{"lower_m":1.4475776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.4625776125455763},{"lower_m":1.4625776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.4775776125455762},{"lower_m":1.4775776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.4925776125455763},{"lower_m":1.4925776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.5075776125455762},{"lower_m":1.5075776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.522577612545576},{"lower_m":1.522577612545576,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.5375776125455762},{"lower_m":1.5375776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.5525776125455761},{"lower_m":1.5525776125455761,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.5675776125455763},{"lower_m":1.5675776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.5825776125455762},{"lower_m":1.5825776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.5975776125455763},{"lower_m":1.5975776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.6125776125455762},{"lower_m":1.6125776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.627577612545576},{"lower_m":1.627577612545576,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.6425776125455762},{"lower_m":1.6425776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.6575776125455761},{"lower_m":1.6575776125455761,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.6725776125455762},{"lower_m":1.6725776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.6875776125455761},{"lower_m":1.6875776125455761,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.7025776125455763},{"lower_m":1.7025776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.7175776125455762},{"lower_m":1.7175776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.732577612545576},{"lower_m":1.732577612545576,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.7475776125455762},{"lower_m":1.7475776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.7625776125455763},{"lower_m":1.7625776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.7775776125455762},{"lower_m":1.7775776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.7925776125455761},{"lower_m":1.7925776125455761,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.8075776125455763},{"lower_m":1.8075776125455763,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.8225776125455762},{"lower_m":1.8225776125455762,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.837577612545576},{"lower_m":1.837577612545576,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.85},{"lower_m":1.85,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.865},{"lower_m":1.865,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.8800000000000001},{"lower_m":1.8800000000000001,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.895},{"lower_m":1.895,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.9100000000000001},{"lower_m":1.9100000000000001,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.925},{"lower_m":1.925,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.9400000000000002},{"lower_m":1.9400000000000002,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.955},{"lower_m":1.955,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.9700000000000002},{"lower_m":1.9700000000000002,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":1.985},{"lower_m":1.985,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.0},{"lower_m":2.0,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.015},{"lower_m":2.015,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.0300000000000002},{"lower_m":2.0300000000000002,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.045},{"lower_m":2.045,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.06},{"lower_m":2.06,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.075},{"lower_m":2.075,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.09},{"lower_m":2.09,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.105},{"lower_m":2.105,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.12},{"lower_m":2.12,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.1350000000000002},{"lower_m":2.1350000000000002,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.15},{"lower_m":2.15,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.165},{"lower_m":2.165,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.18},{"lower_m":2.18,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.1950000000000003},{"lower_m":2.1950000000000003,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.21},{"lower_m":2.21,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.225},{"lower_m":2.225,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.24},{"lower_m":2.24,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.255},{"lower_m":2.255,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.27},{"lower_m":2.27,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.285},{"lower_m":2.285,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.3},{"lower_m":2.3,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.315},{"lower_m":2.315,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.33},{"lower_m":2.33,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.345},{"lower_m":2.345,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.3600000000000003},{"lower_m":2.3600000000000003,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.375},{"lower_m":2.375,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.39},{"lower_m":2.39,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.4050000000000002},{"lower_m":2.4050000000000002,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.42},{"lower_m":2.42,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6095999999999999,"upper_m":2.4288104980373024},{"lower_m":2.4288104980373024,"radius_lower_m":0.6095999999999999,"radius_upper_m":0.6088613635303196,"upper_m":2.4438104980373025},{"lower_m":2.4438104980373025,"radius_lower_m":0.6088613635303196,"radius_upper_m":0.6066400580245257,"upper_m":2.4588104980373022},{"lower_m":2.4588104980373022,"radius_lower_m":0.6066400580245257,"radius_upper_m":0.602919696145349,"upper_m":2.4738104980373024},{"lower_m":2.4738104980373024,"radius_lower_m":0.602919696145349,"radius_upper_m":0.5976722847848978,"upper_m":2.4888104980373025},{"lower_m":2.4888104980373025,"radius_lower_m":0.5976722847848978,"radius_upper_m":0.5908571400939485,"upper_m":2.5038104980373026},{"lower_m":2.5038104980373026,"radius_lower_m":0.5908571400939485,"radius_upper_m":0.5824192304517427,"upper_m":2.5188104980373023},{"lower_m":2.5188104980373023,"radius_lower_m":0.5824192304517427,"radius_upper_m":0.5722867812556919,"upper_m":2.5338104980373024},{"lower_m":2.5338104980373024,"radius_lower_m":0.5722867812556919,"radius_upper_m":0.5603678791651071,"upper_m":2.5488104980373025},{"lower_m":2.5488104980373025,"radius_lower_m":0.5603678791651071,"radius_upper_m":0.546545661404425,"upper_m":2.563810498037302},{"lower_m":2.563810498037302,"radius_lower_m":0.546545661404425,"radius_upper_m":0.5306714237642727,"upper_m":2.5788104980373023},{"lower_m":2.5788104980373023,"radius_lower_m":0.5306714237642727,"radius_upper_m":0.5125545434390375,"upper_m":2.5938104980373025},{"lower_m":2.5938104980373025,"radius_lower_m":0.5125545434390375,"radius_upper_m":0.49194731425224797,"upper_m":2.6088104980373026},{"lower_m":2.6088104980373026,"radius_lower_m":0.49194731425224797,"radius_upper_m":0.46852124818411445,"upper_m":2.6238104980373023},{"lower_m":2.6238104980373023,"radius_lower_m":0.46852124818411445,"radius_upper_m":0.44182820190657857,"upper_m":2.6388104980373024},{"lower_m":2.6388104980373024,"radius_lower_m":0.44182820190657857,"radius_upper_m":0.4112324889888932,"upper_m":2.6538104980373025},{"lower_m":2.6538104980373025,"radius_lower_m":0.4112324889888932,"radius_upper_m":0.3757820645001567,"upper_m":2.6688104980373026},{"lower_m":2.6688104980373026,"radius_lower_m":0.3757820645001567,"radius_upper_m":0.33393436480841643,"upper_m":2.6838104980373023},{"lower_m":2.6838104980373023,"radius_lower_m":0.33393436480841643,"radius_upper_m":0.28286420770398,"upper_m":2.6988104980373024},{"lower_m":2.6988104980373024,"radius_lower_m":0.28286420770398,"radius_upper_m":0.2161299609031568,"upper_m":2.7138104980373026},{"lower_m":2.7138104980373026,"radius_lower_m":0.2161299609031568,"radius_upper_m":0.1077597327390935,"upper_m":2.7288104980373022},{"lower_m":2.7288104980373022,"radius_lower_m":0.1077597327390935,"radius_upper_m":0.0,"upper_m":2.7336104980373026}],"element_name":"jacket water","geometry":{"bottom_head_depth_m":0.2631913505469132,"cylinder_height_m":2.165619147490389,"heated_lower_m":0.0,"heated_upper_m":1.85,"liquid_height_m":1.3725776125455762,"radius_m":0.6095999999999999,"top_head_depth_m":0.30479999999999996,"total_height_m":2.7336104980373026},"id":"xdr2000","scenarios":{"controlled":{"bytes":30534,"frames":193,"json_bytes":289075,"json_sha256":"d43cb23d9e6f3ed7bf4fc4b77571220e7c913119bd21957d1e3c71a5dcc27e00","path":"results/d43cb23d9e6f3ed7bf4fc4b77571220e7c913119bd21957d1e3c71a5dcc27e00.json.gz","sha256":"97c3f053553f4983bd0b767b7e1b29f5337b05fd53cacaf3520762bb71cf458b"},"fed_batch_cold_feed":{"bytes":134797,"frames":745,"json_bytes":1162400,"json_sha256":"b4fd10c0163eacd628c9f27fbd2650432a26e16d21cccc5428c98b7b223187c1","path":"results/b4fd10c0163eacd628c9f27fbd2650432a26e16d21cccc5428c98b7b223187c1.json.gz","sha256":"c7504c328fa9c244a2439ec9c2dc09b4cac8a651b07d3e1e7cae263a692577f1"},"fed_batch_warm_feed":{"bytes":133748,"frames":745,"json_bytes":1162109,"json_sha256":"3eba384fbd29fc5036e6e7d2d333433d02fcddb09cf1453862ad291f5afbbf40","path":"results/3eba384fbd29fc5036e6e7d2d333433d02fcddb09cf1453862ad291f5afbbf40.json.gz","sha256":"83c2cfec0c79f08807241e7ddfce13c9f816306a0b048a8a32e9305f0053757a"},"perfusion":{"bytes":259333,"frames":1345,"json_bytes":2086575,"json_sha256":"9e0c9999b675ea42e6f674f55a58ecf9e2ecdecd3d6734be361aea01035f485f","path":"results/9e0c9999b675ea42e6f674f55a58ecf9e2ecdecd3d6734be361aea01035f485f.json.gz","sha256":"041a77330fbfd3889f9af4957b1139294c99e273487f7e066644c2f0f602643a"}},"title":"Xcellerex XDR-2000","volume_l":1500.0,"wall_material":"stainless steel"}]}</script>
+  <script src="../model-figure-watermark.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+    const fmt = (value, digits = 1) => Number(value).toLocaleString('en-US', {maximumFractionDigits:digits});
+    const inKilowatts = watts => Math.abs(watts) >= 1000;
+    const fmtPower = watts => inKilowatts(watts) ? `${(watts/1000).toFixed(1)} kW` : `${fmt(watts,1)} W`;
+    const timeWords = seconds => data && data.process ? `${fmt(seconds / 86400, 2)} days` : `${fmt(seconds / 60, 1)} min`;
+    const volumeWords = liters => liters<1?`${fmt(liters*1000,0)} mL`:`${fmt(liters,2)} L`;
+    const timeClock = seconds => {
+      const whole = Math.floor(seconds);
+      return `${Math.floor(whole / 3600)}:${String(Math.floor(whole / 60) % 60).padStart(2,'0')}:${String(whole % 60).padStart(2,'0')}`;
+    };
+    const colors = {media:'#d84384', element:'#305582', air:'#17816d'};
+    const heaterOutline = '#c44e45';
+    let model;
+    try {
+      model = JSON.parse($('model-data').textContent);
+      if (![1, 2].includes(model.schema_version) || !Array.isArray(model.vessels) || !model.vessels.length) throw new Error('Unsupported display data');
+    } catch (error) {
+      $('error-message').hidden = false;
+      $('error-message').textContent = 'The simulation display data could not be loaded.';
+      $('play').disabled = true;
+      return;
+    }
+    model.vessels.forEach(vessel => {
+      const option = document.createElement('option');
+      option.value = vessel.id; option.textContent = vessel.title;
+      $('vessel-select').appendChild(option);
+    });
+    const modes = ['controlled','fed_batch_cold_feed','fed_batch_warm_feed','perfusion'];
+    // An embedding page may open a given view with index.html#vessel=<id>&mode=<scenario>.
+    const requested = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const requestedVessel = requested.get('vessel'), requestedMode = requested.get('mode');
+    $('vessel-select').value = model.vessels.some(v => v.id === requestedVessel) ? requestedVessel
+      : model.vessels.some(v => v.id === model.default_vessel) ? model.default_vessel : model.vessels[0].id;
+    $('mode-select').value = modes.includes(requestedMode) ? requestedMode
+      : modes.includes(model.default_mode) ? model.default_mode : 'controlled';
+    let vessel, data, g, duration = 0, selectedTime = 0, state;
+    let playing = false, lastFrame = 0, animationId = null;
+    let selectionRequest = 0, selectionAbort = null;
+
+    // This viewer interpolates saved display frames. It performs no thermal solve.
+    function stateAt(seconds) {
+      let low = 0, high = data.times_s.length - 1;
+      while (high - low > 1) {
+        const middle = (low + high) >> 1;
+        if (data.times_s[middle] <= seconds) low = middle; else high = middle;
+      }
+      const span = data.times_s[high] - data.times_s[low];
+      const alpha = span > 0 ? clamp((seconds - data.times_s[low]) / span, 0, 1) : 0;
+      const lerp = values => values[low] + alpha * (values[high] - values[low]);
+      const process=data.process?Object.fromEntries(['volume_l','liquid_height_m','vcd_million_ml','metabolic_heat_w','flow_heat_w','inlet_flow_l_day','outlet_flow_l_day','cumulative_feed_l','cumulative_harvest_l'].map(name=>{
+        const values=data.process[name];
+        const bolusState=data.process.flow_model==='bolus'&&['volume_l','liquid_height_m','cumulative_feed_l'].includes(name);
+        return [name,bolusState?values[seconds>=data.times_s[high]?high:low]:lerp(values)];
+      })):null;
+      return {media:lerp(data.media_c), element:lerp(data.element_c), air:lerp(data.air_c), power:lerp(data.power_w), wall:data.wall_c[low].map((value, index) => value + alpha * (data.wall_c[high][index] - value)),process};
+    }
+    const svg = $('temperature-chart'), chartContent = $('chart-content');
+    const plot = {left:42, right:477, top:24, bottom:277};
+    let yMin = 0, yMax = 60, cursor, markers = {}, series = [];
+    const x = seconds => plot.left + seconds / (duration || 1) * (plot.right - plot.left);
+    const y = degrees => plot.bottom - (degrees - yMin) / (yMax - yMin || 1) * (plot.bottom - plot.top);
+    function node(tag, attrs, text) {
+      const item = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs || {}).forEach(([name, value]) => item.setAttribute(name, String(value)));
+      if (text !== undefined) item.textContent = text;
+      chartContent.appendChild(item);
+      return item;
+    }
+    function timeAxis(chartWidth) {
+      const secondsPerUnit=data.process?86400:60;
+      const total=duration/secondsPerUnit,rawStep=total/(chartWidth<360?4:6);
+      const candidates=data.process?[.25,.5,1,2,3,5,7,10,14,21,30,60,90,180,365]:[1,2,5,10,15,20,30,60,120,240,480];
+      const step=candidates.find(value=>value>=rawStep)||Math.ceil(rawStep);
+      const ticks=[];
+      for(let value=0;value<=total+1e-9;value+=step)ticks.push({seconds:value*secondsPerUnit,label:fmt(value,2)});
+      return {ticks,title:data.process?'Culture time (days)':'Elapsed time (minutes)'};
+    }
+    function renderChart(chartWidth, chartHeight) {
+      if (!data) return;
+      svg.setAttribute('viewBox', `0 0 ${chartWidth} ${chartHeight}`);
+      plot.right = chartWidth - 13; plot.bottom = chartHeight - 43;
+      chartContent.replaceChildren();
+      node('text', {x:plot.left, y:12, fill:'#68737a', 'font-size':11}, 'Temperature (\u00b0C)');
+      const yStep = yMax - yMin > 45 ? 10 : 5;
+      for (let tick = Math.ceil(yMin / yStep) * yStep; tick <= yMax; tick += yStep) {
+        node('line', {x1:plot.left, y1:y(tick), x2:plot.right, y2:y(tick), stroke:'#e8ece8', 'stroke-width':1});
+        node('text', {x:plot.left-9, y:y(tick)+4, fill:'#68737a', 'font-size':11, 'text-anchor':'end'}, fmt(tick, 0));
+      }
+      const time=timeAxis(chartWidth);
+      time.ticks.forEach(tick=>node('text', {x:x(tick.seconds), y:plot.bottom+18, fill:'#68737a', 'font-size':11, 'text-anchor':'middle'}, tick.label));
+      node('text', {x:(plot.left+plot.right)/2, y:chartHeight-4, fill:'#68737a', 'font-size':11, 'text-anchor':'middle'}, time.title);
+      node('line', {x1:plot.left, y1:y(data.target_c), x2:plot.right, y2:y(data.target_c), stroke:'#94a59e', 'stroke-width':1, 'stroke-dasharray':'4 5'});
+      node('text', {x:plot.left+6, y:y(data.target_c)-7, fill:'#61716b', 'font-size':10}, `${fmt(data.target_c)} \u00b0C target`);
+      series.forEach(({values, color}) => node('path', {d:values.map((value,index) => `${index ? 'L' : 'M'}${x(data.times_s[index]).toFixed(2)},${y(value).toFixed(2)}`).join(' '), fill:'none', stroke:color, 'stroke-width':2.3, 'stroke-linejoin':'round', 'stroke-linecap':'round'}));
+      if (!data.process && Number.isFinite(data.target_time_s)) {
+        node('line', {x1:x(data.target_time_s), y1:y(data.target_c)+5, x2:x(data.target_time_s), y2:plot.bottom, stroke:'#c2ccc7', 'stroke-width':1, 'stroke-dasharray':'3 5'});
+        node('circle', {cx:x(data.target_time_s), cy:y(data.target_c), r:4, fill:'#fff', stroke:colors.media, 'stroke-width':2});
+      }
+      cursor = node('line', {x1:x(selectedTime), y1:plot.top, x2:x(selectedTime), y2:plot.bottom, stroke:'#344652', 'stroke-width':1.1, opacity:.5});
+      markers = Object.fromEntries(series.map(({name,color}) => [name,node('circle', {cx:x(selectedTime), cy:y(state[name]), r:4, fill:color, stroke:'#fff', 'stroke-width':1.5})]));
+      window.ModelFigureWatermark.svg(svg, plot);
+    }
+
+    let processChartViews=[];
+    function niceScale(histories) {
+      let minimum=0,maximum=0;
+      histories.forEach(values=>values.forEach(value=>{minimum=Math.min(minimum,value);maximum=Math.max(maximum,value);}));
+      const spread=maximum-minimum||1;
+      if(minimum<0)minimum-=spread*.05;
+      maximum+=spread*.05;
+      const rough=(maximum-minimum)/4,magnitude=10**Math.floor(Math.log10(rough));
+      const step=([1,2,5,10].find(value=>value*magnitude>=rough)||10)*magnitude;
+      const low=Math.floor(minimum/step)*step,high=Math.ceil(maximum/step)*step;
+      const ticks=[];for(let value=low;value<=high+step*1e-6;value+=step)ticks.push(value);
+      return {low,high,step,ticks};
+    }
+    function renderProcessChart(id,definitions,leftLabel,rightLabel='',leftUnit=1) {
+      const target=$(id),content=$(id+'-content'),rect=target.parentElement.getBoundingClientRect();
+      const chartWidth=rect.width||490,chartHeight=rect.height||275;
+      target.setAttribute('viewBox',`0 0 ${chartWidth} ${chartHeight}`);content.replaceChildren();
+      const bounds={left:45,right:chartWidth-(rightLabel?48:13),top:26,bottom:chartHeight-42};
+      const add=(tag,attrs,text)=>{
+        const item=document.createElementNS('http://www.w3.org/2000/svg',tag);
+        Object.entries(attrs||{}).forEach(([name,value])=>item.setAttribute(name,String(value)));
+        if(text!==undefined)item.textContent=text;content.appendChild(item);return item;
+      };
+      const leftScale=niceScale(definitions.filter(item=>!item.right).map(item=>item.values));
+      const rightScale=rightLabel?niceScale(definitions.filter(item=>item.right).map(item=>item.values)):leftScale;
+      const px=seconds=>bounds.left+seconds/(duration||1)*(bounds.right-bounds.left);
+      const py=(value,right=false)=>{const scale=right?rightScale:leftScale;return bounds.bottom-(value-scale.low)/(scale.high-scale.low||1)*(bounds.bottom-bounds.top);};
+      add('text',{x:bounds.left,y:12,fill:rightLabel?'#805b9a':'#68737a','font-size':10},leftLabel);
+      if(rightLabel)add('text',{x:bounds.right,y:12,fill:colors.media,'font-size':10,'text-anchor':'end'},rightLabel);
+      leftScale.ticks.forEach(value=>{
+        add('line',{x1:bounds.left,y1:py(value),x2:bounds.right,y2:py(value),stroke:Math.abs(value)<1e-9?'#c0cdc6':'#e8ece8','stroke-width':1});
+        add('text',{x:bounds.left-8,y:py(value)+4,fill:rightLabel?'#805b9a':'#68737a','font-size':10,'text-anchor':'end'},fmt(value/leftUnit,3));
+      });
+      if(rightLabel)rightScale.ticks.forEach(value=>add('text',{x:bounds.right+7,y:py(value,true)+4,fill:colors.media,'font-size':10},fmt(value,3)));
+      const time=timeAxis(chartWidth);
+      time.ticks.forEach(tick=>add('text',{x:px(tick.seconds),y:bounds.bottom+18,fill:'#68737a','font-size':10,'text-anchor':'middle'},tick.label));
+      add('text',{x:(bounds.left+bounds.right)/2,y:chartHeight-3,fill:'#68737a','font-size':11,'text-anchor':'middle'},time.title);
+      definitions.forEach(item=>add('path',{d:item.values.map((value,index)=>{
+        const x=px(data.times_s[index]).toFixed(2),y=py(value,item.right).toFixed(2);
+        return index&&item.stepwise?`H${x}V${y}`:`${index?'L':'M'}${x},${y}`;
+      }).join(' '),fill:'none',stroke:item.color,'stroke-width':2.1,'stroke-dasharray':item.dashed?'5 3':'none','stroke-linejoin':'round','stroke-linecap':'round'}));
+      const plotCursor=add('line',{x1:px(selectedTime),y1:bounds.top,x2:px(selectedTime),y2:bounds.bottom,stroke:'#344652','stroke-width':1.1,opacity:.5});
+      const plotMarkers=definitions.map(item=>({definition:item,node:add('circle',{cx:px(selectedTime),cy:py(item.key==='power'?state.power:state.process[item.key],item.right),r:3.6,fill:item.color,stroke:'#fff','stroke-width':1.3})}));
+      processChartViews.push({px,py,cursor:plotCursor,markers:plotMarkers});
+      window.ModelFigureWatermark.svg(target, bounds);
+    }
+    function renderProcessCharts() {
+      processChartViews=[];
+      if(!data||!data.process)return;
+      const heatSeries=[
+        {key:'metabolic_heat_w',values:data.process.metabolic_heat_w,color:'#be7030'},
+        {key:'power',values:data.power_w,color:colors.element}
+      ];
+      if(!['excluded','bolus'].includes(data.process.flow_model))heatSeries.push({key:'flow_heat_w',values:data.process.flow_heat_w,color:colors.air,dashed:true});
+      const kilowatts=heatSeries.some(({values})=>values.some(inKilowatts));
+      renderProcessChart('heat-chart',heatSeries,kilowatts?'Power (kW)':'Power (W)','',kilowatts?1000:1);
+    }
+    function updateProcessDisplay() {
+      if(!state.process)return;
+      const process=state.process;
+      $('cell-heat-value').textContent=inKilowatts(process.metabolic_heat_w)?(process.metabolic_heat_w/1000).toFixed(2):fmt(process.metabolic_heat_w,3);
+      $('cell-heat-unit').textContent=inKilowatts(process.metabolic_heat_w)?' kW':' W';
+      $('vcd-value').textContent=fmt(process.vcd_million_ml,2);
+      $('culture-volume-value').textContent=process.volume_l<1?fmt(process.volume_l*1000,1):fmt(process.volume_l,3);
+      $('culture-volume-unit').textContent=process.volume_l<1?' mL':' L';
+      $('feed-added-value').textContent=process.cumulative_feed_l<1?fmt(process.cumulative_feed_l*1000,1):fmt(process.cumulative_feed_l,3);
+      $('feed-added-unit').textContent=process.cumulative_feed_l<1?' mL':' L';
+      $('inlet-flow-value').textContent=fmt(process.inlet_flow_l_day,3);
+      $('outlet-flow-value').textContent=fmt(process.outlet_flow_l_day,3);
+      $('flow-heat-value').textContent=fmt(process.flow_heat_w,3);
+      $('chart-heading').textContent=`Temperature over time \u00b7 ${volumeWords(process.volume_l)}`;
+      processChartViews.forEach(view=>{
+        const position=view.px(selectedTime);view.cursor.setAttribute('x1',position);view.cursor.setAttribute('x2',position);
+        view.markers.forEach(({definition,node})=>{node.setAttribute('cx',position);node.setAttribute('cy',view.py(definition.key==='power'?state.power:process[definition.key],definition.right));});
+      });
+    }
+
+    const canvas = $('vessel'), ctx = canvas.getContext('2d');
+    let width = 0, height = 0, scale = 1;
+    const initialYaw = -.14, initialPitch = .28;
+    let yaw = initialYaw, pitch = initialPitch;
+    const openingStart = Math.PI / 2 - 58 * Math.PI / 180;
+    const openingEnd = Math.PI / 2 + 58 * Math.PI / 180;
+    const outerAngles = Array.from({length:49}, (_,i) => openingEnd + (Math.PI*2-openingEnd+openingStart)*i/48);
+    const allAngles = Array.from({length:73}, (_,i) => Math.PI*2*i/72);
+    const rgb = hex => [1,3,5].map(start => parseInt(hex.slice(start,start+2),16));
+    const tint = (hex, factor, alpha = 1) => `rgba(${rgb(hex).map(value => Math.round(clamp(value*factor,0,255))).join(',')},${alpha})`;
+    const stops = ['#3b63a4','#46a9b0','#d6d89d','#edab58','#be4735'].map(rgb);
+    function thermalColor(temperature) {
+      const position = clamp((temperature-data.color_min_c)/(data.color_max_c-data.color_min_c || 1),0,1)*(stops.length-1);
+      const index = Math.min(stops.length-2, Math.floor(position)), fraction = position-index;
+      return '#'+stops[index].map((value,j) => Math.round(value+(stops[index+1][j]-value)*fraction).toString(16).padStart(2,'0')).join('');
+    }
+    function radiusAt(z) {
+      const profile = g.profile_points_m;
+      if (Array.isArray(profile) && profile.length) {
+        if (z <= profile[0][0]) return profile[0][1];
+        if (z >= profile[profile.length-1][0]) return profile[profile.length-1][1];
+        let low=0,high=profile.length-1;
+        while (high-low>1) {
+          const middle=(low+high)>>1;
+          if (profile[middle][0]<=z) low=middle; else high=middle;
+        }
+        const fraction=(z-profile[low][0])/(profile[high][0]-profile[low][0]);
+        return profile[low][1]+fraction*(profile[high][1]-profile[low][1]);
+      }
+      const radius = g.radius_m;
+      if (g.bottom_head_depth_m > 0 && z < g.bottom_head_depth_m) return radius*Math.sqrt(Math.max(0,1-((z-g.bottom_head_depth_m)/g.bottom_head_depth_m)**2));
+      const shoulder = g.bottom_head_depth_m+g.cylinder_height_m;
+      if (g.top_head_depth_m > 0 && z > shoulder) return radius*Math.sqrt(Math.max(0,1-((z-shoulder)/g.top_head_depth_m)**2));
+      return radius;
+    }
+    function axialStops(lower,upper,divisions=1) {
+      const stops=Array.from({length:divisions+1},(_,index)=>lower+(upper-lower)*index/divisions);
+      (g.profile_points_m || []).forEach(([z])=>{if(z>lower&&z<upper)stops.push(z);});
+      return [...new Set(stops)].sort((a,b)=>a-b);
+    }
+    const point = (radius, theta, z) => [radius*Math.cos(theta),radius*Math.sin(theta),z];
+    function project(p) {
+      const xr = p[0]*Math.cos(yaw)-p[1]*Math.sin(yaw);
+      const yr = p[0]*Math.sin(yaw)+p[1]*Math.cos(yaw), zr = p[2]-g.total_height_m/2;
+      return [width/2+xr*scale, height/2-(zr*Math.cos(pitch)-yr*Math.sin(pitch))*scale, yr*Math.cos(pitch)+zr*Math.sin(pitch)];
+    }
+    function polygon(points, fill, stroke, lineWidth) {
+      if (!points.length) return;
+      ctx.beginPath(); ctx.moveTo(points[0][0],points[0][1]);
+      points.slice(1).forEach(p => ctx.lineTo(p[0],p[1])); ctx.closePath();
+      if (fill) { ctx.fillStyle=fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle=stroke; ctx.lineWidth=lineWidth; ctx.stroke(); }
+    }
+    function drawVessel() {
+      if (!state || width <= 0 || height <= 0 || !ctx) return;
+      ctx.clearRect(0,0,width,height);
+      const radius = g.radius_m, totalHeight = g.total_height_m;
+      const liquidHeight=state.process?state.process.liquid_height_m:g.liquid_height_m;
+      const extent = totalHeight*Math.cos(pitch)+2.4*radius*Math.abs(Math.sin(pitch));
+      scale = Math.min((height-72)/extent, (width-76)/(2.5*radius));
+      // ResizeObserver may report a transient panel narrower than its margins.
+      // Wait for a usable size before constructing gradients or projected faces.
+      if (!Number.isFinite(scale) || scale <= 0) return;
+      const floor = project([0,0,0]);
+      ctx.save(); ctx.translate(width/2, floor[1]+14); ctx.scale(1,.19);
+      const shadow = ctx.createRadialGradient(0,0,2,0,0,radius*scale*1.5);
+      shadow.addColorStop(0,'rgba(35,49,61,.12)'); shadow.addColorStop(1,'rgba(35,49,61,0)');
+      ctx.fillStyle=shadow; ctx.beginPath(); ctx.arc(0,0,radius*scale*1.5,0,Math.PI*2); ctx.fill(); ctx.restore();
+      const faces = [];
+      const face = (world, fill, stroke = null, lineWidth = .4, bias = 0) => {
+        const points = world.map(project);
+        faces.push({points,fill,stroke,lineWidth,depth:points.reduce((sum,p) => sum+p[2],0)/points.length+bias});
+      };
+      const line = (world, stroke, lineWidth = .5) => {
+        const points=world.map(project);
+        faces.push({points,stroke,lineWidth,line:true,depth:(points[0][2]+points[1][2])/2+radius*1e-5});
+      };
+      vessel.bands.forEach((band,index) => {
+        const z0=band.lower_m, z1=band.upper_m, r0=band.radius_lower_m, r1=band.radius_upper_m;
+        const base=thermalColor(state.wall[index]);
+        for (let j=0;j<outerAngles.length-1;j++) {
+          const a=outerAngles[j], b=outerAngles[j+1], shade=.9+.1*Math.cos((a+b)/2+yaw-.6);
+          face([point(r0,a,z0),point(r0,b,z0),point(r1,b,z1),point(r1,a,z1)],tint(base,shade));
+          line([point(r0,a,z0),point(r0,b,z0)],'rgba(36,55,65,.18)',.4);
+        }
+        [openingStart,openingEnd].forEach(angle => face([point(r0*.955,angle,z0),point(r0,angle,z0),point(r1,angle,z1),point(r1*.955,angle,z1)],tint(base,.76)));
+        // Split a band at the liquid surface even if the exported mesh is coarser.
+        const segments = [[z0,Math.min(z1,liquidHeight),colors.media,.88],[Math.max(z0,liquidHeight),z1,colors.air,.085]];
+        segments.forEach(([low,high,color,alpha]) => {
+          if (high <= low) return;
+          for (let j=0;j<allAngles.length-1;j++) {
+            const a=allAngles[j], b=allAngles[j+1];
+            if ((a+b)/2 < openingStart || (a+b)/2 > openingEnd) continue;
+            face([point(radiusAt(low)*.951,a,low),point(radiusAt(low)*.951,b,low),point(radiusAt(high)*.951,b,high),point(radiusAt(high)*.951,a,high)],tint(color,1.02+.06*Math.cos((a+b)/2+yaw),alpha));
+          }
+        });
+      });
+      const liquidRadius = radiusAt(liquidHeight)*.951;
+      for (let j=0;j<allAngles.length-1;j++) face([[0,0,liquidHeight],point(liquidRadius,allAngles[j],liquidHeight),point(liquidRadius,allAngles[j+1],liquidHeight)],tint(colors.media,1.16,.94));
+
+      // A cutaway electrical contact element. Open sections expose wall colors;
+      // the rails and end rings are a schematic, not a liquid-filled jacket.
+      const isBlock = vessel.id === 'ambr250';
+      const lower = clamp(g.heated_lower_m,0,totalHeight), upper = clamp(g.heated_upper_m,lower,totalHeight);
+      const thickness = radius*(isBlock ? .145 : .075), elementColor = thermalColor(state.element);
+      const ringHeight = Math.min((upper-lower)*.075,totalHeight*.022);
+      const elementStops = axialStops(lower,upper,10);
+      const ring = (z0,z1) => {
+        const stops=axialStops(z0,z1);
+        for (let j=0;j<outerAngles.length-1;j++) {
+          const a=outerAngles[j],b=outerAngles[j+1];
+          for (let k=0;k<stops.length-1;k++) {
+            const low=stops[k],high=stops[k+1];
+            face([point(radiusAt(low)+thickness,a,low),point(radiusAt(low)+thickness,b,low),point(radiusAt(high)+thickness,b,high),point(radiusAt(high)+thickness,a,high)],tint(elementColor,.78+.08*Math.cos((a+b)/2+yaw)));
+          }
+          [z0,z1].forEach(z => face([point(radiusAt(z),a,z),point(radiusAt(z)+thickness,a,z),point(radiusAt(z)+thickness,b,z),point(radiusAt(z),b,z)],tint(elementColor,.88)));
+        }
+      };
+      if (upper > lower) {
+        ring(lower,lower+ringHeight); ring(upper-ringHeight,upper);
+        const rails = isBlock ? 9 : 6;
+        const coverage = Math.PI*2-openingEnd+openingStart;
+        for (let i=0;i<rails;i++) {
+          const center = openingEnd+coverage*i/(rails-1), half = isBlock ? .055 : .035;
+          const a = Math.max(openingEnd,center-half), b = Math.min(openingEnd+coverage,center+half);
+          // Axial segmentation follows the actual head geometry at any scale.
+          for (let j=0;j<elementStops.length-1;j++) {
+            const z0=elementStops[j],z1=elementStops[j+1];
+            face([point(radiusAt(z0)+thickness,a,z0),point(radiusAt(z0)+thickness,b,z0),point(radiusAt(z1)+thickness,b,z1),point(radiusAt(z1)+thickness,a,z1)],tint(elementColor,.74), 'rgba(69,55,34,.23)',.45);
+            if (i===0 || i===rails-1) {
+              const edge=i===0?a:b;
+              face([point(radiusAt(z0),edge,z0),point(radiusAt(z0)+thickness,edge,z0),point(radiusAt(z1)+thickness,edge,z1),point(radiusAt(z1),edge,z1)],tint(elementColor,.9));
+            }
+          }
+        }
+        // Fixed coral identifies the element independently of temperature.
+        // Segments share the face depth sort, so hidden edges stay occluded.
+        [lower,upper].forEach(z => {
+          const outerRadius=radiusAt(z)+thickness;
+          for (let j=0;j<outerAngles.length-1;j++) line([point(outerRadius,outerAngles[j],z),point(outerRadius,outerAngles[j+1],z)],heaterOutline,1.5);
+          [openingStart,openingEnd].forEach(angle => line([point(radiusAt(z),angle,z),point(outerRadius,angle,z)],heaterOutline,1.5));
+        });
+        [openingStart,openingEnd].forEach(angle => {
+          for (let j=0;j<elementStops.length-1;j++) {
+            const z0=elementStops[j],z1=elementStops[j+1];
+            [0,thickness].forEach(offset => line([point(radiusAt(z0)+offset,angle,z0),point(radiusAt(z1)+offset,angle,z1)],heaterOutline,1.5));
+          }
+        });
+      }
+      // Flat AMBR base and open lid remain visible; ellipsoidal heads close naturally.
+      if (g.bottom_head_depth_m === 0) for (let j=0;j<allAngles.length-1;j++) face([[0,0,0],point(radiusAt(0),allAngles[j],0),point(radiusAt(0),allAngles[j+1],0)],tint(thermalColor(state.wall[0]),.8));
+      if (g.top_head_depth_m === 0) {
+        const topRadius=radiusAt(totalHeight);
+        for (let j=0;j<outerAngles.length-1;j++) {
+          const a=outerAngles[j],b=outerAngles[j+1];
+          face([point(topRadius*.94,a,totalHeight),point(topRadius*1.025,a,totalHeight),point(topRadius*1.025,b,totalHeight),point(topRadius*.94,b,totalHeight)],'#667783');
+        }
+      }
+      faces.sort((a,b) => a.depth-b.depth);
+      faces.forEach(item => {
+        if (item.line) {ctx.beginPath();ctx.moveTo(...item.points[0].slice(0,2));ctx.lineTo(...item.points[1].slice(0,2));ctx.strokeStyle=item.stroke;ctx.lineWidth=item.lineWidth;ctx.stroke();}
+        else polygon(item.points,item.fill,item.stroke,item.lineWidth);
+      });
+      const label = (z,title,value,color) => {
+        const p=project([0,0,z]);
+        ctx.textAlign='center';ctx.lineJoin='round';ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=4;
+        ctx.font='600 9px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+        ctx.strokeText(title,p[0],p[1]-5);ctx.fillStyle=color;ctx.fillText(title,p[0],p[1]-5);
+        ctx.font='500 20px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';
+        const text=`${value.toFixed(1)}\u00b0C`;ctx.strokeText(text,p[0],p[1]+17);ctx.fillStyle='#23313d';ctx.fillText(text,p[0],p[1]+17);
+      };
+      if (Math.cos(yaw) > .38) {
+        if ((totalHeight-liquidHeight)*scale > 55) label((liquidHeight+totalHeight)/2,'HEADSPACE',state.air,'#326d73');
+        label(liquidHeight*.5,'MEDIA',state.media,'#9b315f');
+      }
+      ctx.font='500 10px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif';ctx.fillStyle='#68737a';ctx.textAlign='center';
+      const cutawayCaption = vessel.id === 'xdr2000' ? 'Cutaway stainless steel vessel with a schematic heating jacket'
+        : isBlock ? 'Cutaway vessel in a schematic contact block' : 'Cutaway glass vessel with a schematic heating blanket';
+      ctx.fillText(cutawayCaption,width/2,height-9);
+      window.ModelFigureWatermark.canvas(ctx, width, height);
+    }
+
+    function update(seconds, announce = false) {
+      selectedTime=clamp(seconds,0,duration); state=stateAt(selectedTime);
+      $('time').value=String(selectedTime);$('time').style.setProperty('--progress',`${100*selectedTime/(duration||1)}%`);
+      $('time').setAttribute('aria-valuetext',`${timeWords(selectedTime)} elapsed. Media ${state.media.toFixed(1)} degrees Celsius. ${vessel.element_name} ${state.element.toFixed(1)} degrees Celsius.`);
+      $('elapsed').textContent=data.process?`${fmt(selectedTime/86400,2)} d`:timeClock(selectedTime);
+      ['media','element','air'].forEach(name => { $(''+name+'-value').textContent=state[name].toFixed(1); });
+      $('power-value').textContent=fmtPower(state.power);
+      $('power-state').textContent=Math.abs(state.power)<.05?'(idle)':state.power>0?'(heating)':'(cooling)';
+      if (cursor) {cursor.setAttribute('x1',x(selectedTime));cursor.setAttribute('x2',x(selectedTime));}
+      Object.entries(markers).forEach(([name,item]) => {item.setAttribute('cx',x(selectedTime));item.setAttribute('cy',y(state[name]));});
+      updateProcessDisplay();
+      const currentVolume=volumeWords(state.process?state.process.volume_l:vessel.volume_l);
+      canvas.setAttribute('aria-label',`Rotatable schematic 3D cutaway of ${vessel.title} with ${currentVolume} media, a ${vessel.wall_material.toLowerCase()} wall, and ${vessel.element_name.toLowerCase()}. Wall and element colors change with temperature. Drag or use arrow keys to rotate; Home resets the view.`);
+      if (!playing) $('play-label').textContent=selectedTime>=duration?'Replay':'Play';
+      drawVessel();
+      if (announce) $('live-announcement').textContent=`${timeWords(selectedTime)} elapsed. Media ${state.media.toFixed(1)} \u00b0C, ${vessel.element_name.toLowerCase()} ${state.element.toFixed(1)} \u00b0C, headspace ${state.air.toFixed(1)} \u00b0C.`+(state.process?` Culture volume ${volumeWords(state.process.volume_l)}, viable cell density ${fmt(state.process.vcd_million_ml,2)} million cells per milliliter.`:'');
+    }
+    function setPlaying(value) {
+      playing=value;
+      $('play-label').textContent=value?'Pause':selectedTime>=duration?'Replay':'Play';
+      $('play').setAttribute('aria-label',value?'Pause the temperature simulation':selectedTime>=duration?'Replay the temperature simulation':'Play the temperature simulation');
+      $('play-icon').setAttribute('d',value?'M2 1H5V13H2ZM9 1H12V13H9Z':'M3 1.5L12 7 3 12.5Z');
+      if (animationId!==null) cancelAnimationFrame(animationId);
+      animationId=null;
+      if (value) {lastFrame=null;animationId=requestAnimationFrame(tick);}
+    }
+    async function applyScenario() {
+      setPlaying(false);
+      const request = ++selectionRequest;
+      selectionAbort?.abort();
+      selectionAbort = new AbortController();
+      const selectedVessel=model.vessels.find(item=>item.id===$('vessel-select').value);
+      [...$('mode-select').options].forEach(option=>{option.disabled=!selectedVessel.scenarios[option.value];});
+      if(!selectedVessel.scenarios[$('mode-select').value])$('mode-select').value='controlled';
+      const mode = $('mode-select').value;
+      $('play').disabled = true; $('time').disabled = true;
+      $('error-message').hidden = true; $('retry-scenario').hidden = true;
+      let selectedData;
+      try {
+        if (model.schema_version === 2) {
+          $('scenario-note').textContent = `Preparing ${selectedVessel.title} scenario…`;
+          const {loadBenchScenario} = await import('./bench-loader.js');
+          if (request !== selectionRequest) return;
+          selectedData = await loadBenchScenario(model, selectedVessel.id, mode, {signal:selectionAbort.signal});
+        } else {
+          // The separately packaged offline viewer embeds all display histories.
+          selectedData = selectedVessel.scenarios[mode];
+        }
+        if (request !== selectionRequest) return;
+      } catch (error) {
+        if (request !== selectionRequest || error.name === 'AbortError') return;
+        $('error-message').hidden = false;
+        $('error-message').textContent = 'This scenario could not be opened. Check your connection and try again.';
+        $('retry-scenario').hidden = false;
+        $('scenario-note').textContent = data ? `Still showing ${vessel.title}. Select another scenario or try again.` : '';
+        $('play').disabled = !data; $('time').disabled = !data;
+        document.querySelector('main').dataset.ready='true';
+        return;
+      }
+      vessel=selectedVessel; data=selectedData; g=vessel.geometry;
+      duration=data.times_s[data.times_s.length-1]; selectedTime=0; state=stateAt(0);
+      series=['element','air','media'].map(name=>({name,values:data[name+'_c'],color:colors[name]}));
+      let minimum=data.target_c,maximum=data.target_c;
+      series.forEach(({values})=>values.forEach(value=>{minimum=Math.min(minimum,value);maximum=Math.max(maximum,value);}));
+      yMin=Math.floor((minimum-2)/5)*5; yMax=Math.ceil((maximum+2)/5)*5;
+      const process=data.process;
+      const volume=volumeWords(process?state.process.volume_l:vessel.volume_l);
+      const fixedCulture=process&&process.flow_model==='excluded';
+      $('scenario-note').textContent=process?`${process.title} \u00b7 ${volume} ${fixedCulture?'fixed culture volume':'initial volume'} \u00b7 ${fmt(data.target_c)} \u00b0C hold from the start`:`${volume} media \u00b7 ${fmt(data.initial_media_c)} \u00b0C start \u00b7 ${fmt(data.room_c)} \u00b0C room \u00b7 ${fmt(data.ceiling_c)} \u00b0C element ceiling`;
+      $('element-label').textContent=vessel.element_name;
+      $('element-outline-label').textContent=vessel.element_name;
+      $('wall-label').textContent=`${vessel.wall_material} wall`;
+      $('heat-path').textContent=`${vessel.element_name} \u2192 ${vessel.wall_material.toLowerCase()} wall \u2192 media`;
+      $('chart-heading').textContent=`Temperature over time \u00b7 ${volume}`;
+      $('color-min').textContent=`${fmt(data.color_min_c)} \u00b0C`; $('color-max').textContent=`${fmt(data.color_max_c)} \u00b0C`;
+      $('time').max=String(duration); $('time').disabled=duration===0; $('play').disabled=duration===0;
+      $('timeline-end').textContent=timeWords(duration);
+      const tolerance=fmt(data.hold_tolerance_c,2);
+      const settled=Number.isFinite(data.settled_time_s)?`Settles within \u00b1${tolerance} \u00b0C of ${fmt(data.target_c)} \u00b0C after ${timeWords(data.settled_time_s)}.`:`Media does not settle within \u00b1${tolerance} \u00b0C of ${fmt(data.target_c)} \u00b0C during this simulation.`;
+      $('target-note').textContent=process?`Temperature control holds a ${fmt(data.target_c)} \u00b0C target from the start. Maximum media deviation over the culture: ${fmt(process.maximum_error_c,3)} \u00b0C.`:settled;
+      $('process-panel').hidden=!process;
+      if(process){
+        const flowExcluded=process.flow_model==='excluded',bolus=process.flow_model==='bolus';
+        const showContinuousFlow=!flowExcluded&&!bolus;
+        $('culture-volume-label').textContent=flowExcluded?'Fixed culture volume':'Culture volume';
+        ['inlet-flow-metric','outlet-flow-metric','flow-heat-metric','flow-heat-legend'].forEach(id=>{$(id).hidden=!showContinuousFlow;});
+        $('feed-added-metric').hidden=!bolus;
+        $('process-metrics').classList.toggle('flow-excluded',flowExcluded);
+        $('process-metrics').classList.toggle('flow-bolus',bolus);
+        $('heat-chart-title').textContent=showContinuousFlow?'Cell heat, heater or cooler power, and net flow heat over culture time':'Cell heat and heater or cooler power over culture time';
+        $('heat-plot-note').textContent='Positive power adds heat; negative power removes heat.'+(showContinuousFlow?' Net flow heat includes the thermal effect of inlet and outlet streams.':'');
+        $('inlet-flow-label').textContent=process.kind==='perfusion'?'Perfusion inlet':'Feed inlet';
+        const last=process.cumulative_feed_l.length-1;
+        const flowSummary=flowExcluded?'':bolus?`${volumeWords(process.cumulative_feed_l[last])} scheduled feed added. `:`${fmt(process.cumulative_feed_l[last],3)} L supplied, ${fmt(process.cumulative_harvest_l[last],3)} L removed. `;
+        $('process-summary').textContent=`Over the full culture: ${flowSummary}Heater energy ${fmt(process.heater_energy_kwh,3)} kWh; cooling energy ${fmt(process.cooler_energy_kwh,3)} kWh.`;
+      }
+      const rect=svg.parentElement.getBoundingClientRect();renderChart(rect.width||490,rect.height||320);renderProcessCharts();update(0);
+      setPlaying(false);
+      document.querySelector('main').dataset.ready='true';
+    }
+    function tick(now) {
+      if (!playing) return;
+      // Time playback from its first frame: in a lazy iframe, performance.now() can run minutes ahead of frame timestamps.
+      if (lastFrame===null) lastFrame=now;
+      if (now-lastFrame>=33) {
+        const elapsed=Math.min((now-lastFrame)/1000,.2);lastFrame=now;
+        update(selectedTime+elapsed*duration/45);
+        if (selectedTime>=duration) {setPlaying(false);update(duration,true);return;}
+      }
+      animationId=requestAnimationFrame(tick);
+    }
+    $('play').addEventListener('click',()=>{if(!playing&&selectedTime>=duration)update(0);setPlaying(!playing);});
+    $('time').addEventListener('input',event=>{setPlaying(false);update(Number(event.target.value));});
+    $('time').addEventListener('change',()=>update(selectedTime,true));
+    $('vessel-select').addEventListener('change',applyScenario);$('mode-select').addEventListener('change',applyScenario);
+    $('retry-scenario').addEventListener('click',applyScenario);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false);});
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) $('replay-description').textContent='Use the slider or play';
+    const resetView=()=>{yaw=initialYaw;pitch=initialPitch;drawVessel();};
+    $('reset-view').addEventListener('click',resetView);
+    let drag=null;
+    canvas.addEventListener('pointerdown',event=>{drag={x:event.clientX,y:event.clientY,yaw,pitch};canvas.setPointerCapture(event.pointerId);canvas.classList.add('dragging');});
+    canvas.addEventListener('pointermove',event=>{if(!drag)return;yaw=drag.yaw-(event.clientX-drag.x)*.008;pitch=clamp(drag.pitch+(event.clientY-drag.y)*.005,-.12,.7);drawVessel();});
+    const endDrag=()=>{drag=null;canvas.classList.remove('dragging');};
+    canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);canvas.addEventListener('lostpointercapture',endDrag);
+    canvas.addEventListener('keydown',event=>{
+      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key==='Home') {resetView();return;}
+      if (event.key==='ArrowLeft') yaw+=.12; if (event.key==='ArrowRight') yaw-=.12;
+      if (event.key==='ArrowUp') pitch=clamp(pitch-.06,-.12,.7); if (event.key==='ArrowDown') pitch=clamp(pitch+.06,-.12,.7);
+      drawVessel();
+    });
+    new ResizeObserver(()=>{
+      const rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+      width=rect.width;height=rect.height;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+      if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0);drawVessel();
+    }).observe(canvas);
+    new ResizeObserver(entries=>{const rect=entries[0].contentRect;if(rect.width>0&&rect.height>0)renderChart(rect.width,rect.height);}).observe(svg.parentElement);
+    new ResizeObserver(entries=>{const rect=entries[0].contentRect;if(rect.width>0&&rect.height>0)renderProcessCharts();}).observe($('heat-chart').parentElement);
+    applyScenario();
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en" style="--lightBg:#ffffff;--lightFg:#192c36;--lightAccent:#236775;--lightMuted:#576770;--lightBorder:#dce4e8;--lightSurface:#f4f7f8;--darkBg:#141e26;--darkFg:#e5edf1;--darkAccent:#83cbd3;--darkMuted:#a9bbc5;--darkBorder:#344752;--darkSurface:#1a2933"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/seankim/favicon.svg"><link rel="canonical" href="https://seankimism.github.io/seankim/projects/bioreactor-temperature-control/"><title>Bioreactor temperature control: from bench to 2,000 L | Sean Kim</title><meta name="description" content="An investigation of how vessel scale, metabolic heat, and feed additions affect culture temperature and cooling requirements from bench scale to 2,000 L."><meta name="author" content="Byumsu “Sean” Kim"><meta name="robots" content="index, follow"><meta name="google-site-verification" content="_k0GbZlBugSEW4kkCvH0oA9K9VWCdxyb8pCO4mV6Gk8"><meta property="og:type" content="article"><meta property="og:site_name" content="Sean Kim"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://seankimism.github.io/seankim/projects/bioreactor-temperature-control/"><meta property="og:title" content="Bioreactor temperature control: from bench to 2,000 L | Sean Kim"><meta property="og:description" content="An investigation of how vessel scale, metabolic heat, and feed additions affect culture temperature and cooling requirements from bench scale to 2,000 L."><meta property="og:image" content="https://seankimism.github.io/seankim/images/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Byumsu “Sean” Kim, bioprocess engineer: upstream process development, digital twins, and tissue engineering."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Bioreactor temperature control: from bench to 2,000 L | Sean Kim"><meta name="twitter:description" content="An investigation of how vessel scale, metabolic heat, and feed additions affect culture temperature and cooling requirements from bench scale to 2,000 L."><meta name="twitter:image" content="https://seankimism.github.io/seankim/images/social-card.png"><meta name="twitter:image:alt" content="Byumsu “Sean” Kim, bioprocess engineer: upstream process development, digital twins, and tissue engineering."><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://seankimism.github.io/seankim/#person","name":"Byumsu Sean Kim","givenName":"Byumsu","familyName":"Kim","alternateName":["Sean Kim","Byumsu Kim"],"url":"https://seankimism.github.io/seankim/","image":"https://seankimism.github.io/seankim/images/sean-kim.jpg","jobTitle":"Lead Scientist, Upstream R&D","worksFor":{"@type":"Organization","name":"Lonza Biologics"},"description":"Byumsu “Sean” Kim is a bioprocess engineer specializing in upstream process development, process analytical technology, computational modeling, and tissue engineering.","knowsAbout":["Bioprocess development","Upstream cell culture","Process analytical technology","Bioreactor scale-up","Digital twins","Cartilage tissue engineering","Biomechanics"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Cornell University"},{"@type":"CollegeOrUniversity","name":"Purdue University"}],"sameAs":["https://www.linkedin.com/in/byumsukim","https://scholar.google.com/citations?user=WE92tgwAAAAJ","https://github.com/seankimism"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://seankimism.github.io/seankim/projects/bioreactor-temperature-control/","headline":"Bioreactor temperature control: from bench to 2,000 L","description":"An investigation of how vessel scale, metabolic heat, and feed additions affect culture temperature and cooling requirements from bench scale to 2,000 L.","url":"https://seankimism.github.io/seankim/projects/bioreactor-temperature-control/","mainEntityOfPage":"https://seankimism.github.io/seankim/projects/bioreactor-temperature-control/","author":{"@type":"Person","@id":"https://seankimism.github.io/seankim/#person","name":"Byumsu Sean Kim","url":"https://seankimism.github.io/seankim/"},"keywords":"Temperature control, Bioreactor modeling, Scale-up","sourceOrganization":{"@type":"Organization","name":"Independent project"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://seankimism.github.io/seankim/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://seankimism.github.io/seankim/projects/"},{"@type":"ListItem","position":3,"name":"Bioprocess modeling","item":"https://seankimism.github.io/seankim/projects/bioprocess-modeling/"},{"@type":"ListItem","position":4,"name":"Bioreactor temperature control: from bench to 2,000 L","item":"https://seankimism.github.io/seankim/projects/bioreactor-temperature-control/"}]}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="10da1a39-df97-4527-93d6-603c889bee35" data-domains="seankimism.github.io"></script><script>(function(){const projectId = "zyo1fvvpcq";
+const hostname = "seankimism.github.io";
+
+        // Keep one recorder across Astro navigations and leave regional consent defaults intact.
+        if (location.hostname === hostname && !window.clarity &&
+            !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+          window.clarity = function () {
+            (window.clarity.q ||= []).push(arguments);
+          };
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.clarity.ms/tag/' + projectId;
+          document.head.appendChild(tag);
+        }
+      })();</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/seankim/_astro/ClientRouter.astro_astro_type_script_index_0_lang.j56hQv-j.js"></script><script>
+      function applyPreferredTheme() {
+        let theme;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      }
+      applyPreferredTheme();
+      document.addEventListener('astro:after-swap', applyPreferredTheme);
+    </script><script type="module">function a(){const e=document.getElementById("theme-toggle");if(!e||e.dataset.connected)return;e.dataset.connected="true";const t=()=>e.setAttribute("aria-label",`Switch to ${document.documentElement.dataset.theme==="dark"?"light":"dark"} theme`);t(),e.addEventListener("click",()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch{}t()})}document.addEventListener("astro:page-load",a);</script><script type="module">document.addEventListener("click",r=>{if(!(r.target instanceof Element))return;const n=r.target.closest(".youtube-player__button");if(!(n instanceof HTMLButtonElement))return;const t=n.closest(".youtube-player[data-youtube-id]"),o=t?.dataset.youtubeId;if(!t||!o||!/^[A-Za-z0-9_-]{11}$/.test(o))return;const e=document.createElement("iframe");e.src=`https://www.youtube-nocookie.com/embed/${o}?autoplay=1`,e.title=t.dataset.youtubeTitle||"Bioreactor simulation",e.allow="autoplay; encrypted-media; picture-in-picture; fullscreen",e.allowFullscreen=!0,e.referrerPolicy="strict-origin-when-cross-origin",e.tabIndex=0,t.replaceChildren(e),e.focus()});</script><link rel="stylesheet" href="/seankim/_astro/BaseLayout.yN1xgmxp.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a> <div class="site-shell"><aside class="sidebar profile-sidebar" aria-label="Profile and contact"> <a class="profile-avatar" href="/seankim/" aria-label="Sean Kim home"> <img class="profile-photo" src="/seankim/images/sean-kim.jpg" alt="Portrait of Byumsu “Sean” Kim" width="116" height="116" decoding="async"> </a> <div class="profile-content"> <a class="sidebar-name profile-name" href="/seankim/">Sean Kim</a>  <p class="sidebar-bio">Bioprocess Engineer</p>  <div class="profile-socials"> <a class="social-link" href="https://www.linkedin.com/in/byumsukim" aria-label="Sean Kim on LinkedIn" title="Sean Kim on LinkedIn" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M8 11v5" />
+	<path d="M8 8v.01" />
+	<path d="M12 16v-5" />
+	<path d="M16 16v-3a2 2 0 1 0 -4 0" />
+	<path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+</svg></svg></a><a class="social-link" href="https://scholar.google.com/citations?user=WE92tgwAAAAJ" aria-label="Sean Kim on Google Scholar" title="Sean Kim on Google Scholar" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-school">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
+	<path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
+</svg></svg></a><a class="social-link" href="mailto:bk525@cornell.edu" aria-label="Email Sean Kim" title="Email Sean Kim" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-mail">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
+	<path d="M3 7l9 6l9 -6" />
+</svg></svg></a> </div> </div> <nav class="page-contents" aria-label="On this page"> <p>On this page</p> <ol><li><a href="#heat-transfer-through-the-vessel">Heat transfer through the vessel</a></li><li><a href="#warm-up-before-inoculation">Warm-up before inoculation</a></li><li><a href="#cascade-temperature-control">Cascade temperature control</a></li><li><a href="#controller-response-to-temperature-changes">Controller response to temperature changes</a></li><li><a href="#metabolic-heat-in-fed-batch-and-perfusion-cultures">Metabolic heat in fed-batch and perfusion cultures</a></li><li><a href="#heating-demand-during-fed-batch-culture">Heating demand during fed-batch culture</a></li><li><a href="#cooling-requirement-during-perfusion-culture">Cooling requirement during perfusion culture</a></li><li><a href="#bench-scale-thermal-response">Bench-scale thermal response</a></li><li><a href="#temperature-drop-and-recovery-after-feed-additions">Temperature drop and recovery after feed additions</a></li><li><a href="#cooling-requirements-during-scale-up">Cooling requirements during scale-up</a></li><li><a href="#calibration-and-experimental-validation">Calibration and experimental validation</a></li><li><a href="#coupling-temperature-and-culture-dynamics">Coupling temperature and culture dynamics</a></li></ol> </nav> </aside><div class="main-content"><nav class="navbar" aria-label="Main navigation"><ul class="nav-links"> <li><a href="/seankim/" class="nav-link inactive">About<span class="nav-link-line"></span></a></li><li><a href="/seankim/projects/" class="nav-link active" aria-current="page">Projects<span class="nav-link-line"></span></a></li><li><a href="/seankim/publications/" class="nav-link inactive">Publications<span class="nav-link-line"></span></a></li><li><a href="/seankim/cv/" class="nav-link inactive">CV<span class="nav-link-line"></span></a></li> </ul></nav><main id="main-content" class="main-body"> <a class="detail-back" href="/seankim/projects/bioprocess-modeling/">← Bioprocess modeling</a> <article><h1 class="detail-heading">Bioreactor temperature control: from bench to 2,000 L</h1> <div class="detail-meta"> <div class="project-meta"><span>Independent project</span><span>September 2026</span></div>  <ul class="topic-list" aria-label="Topics"><li>Temperature control</li><li>Bioreactor modeling</li><li>Scale-up</li></ul> </div>  <div class="prose">   <p>Culture temperature depends on the balance among heat supplied by equipment, metabolic heat generated by the cells, and heat lost to the surroundings. However, increasing culture volume changes the relative contributions of these terms as well as the response of the controller. As such, maintaining temperature at bench scale does not establish the heating and cooling requirements of a larger vessel.</p>
+<p>The objective of this project was to investigate how vessel scale and culture conditions influence temperature control. I developed a thermal model of a simplified Cytiva XDR-2000 L single-use bioreactor and (i) simulated media warm-up and cascade controller response, (ii) applied the same published CHO fed-batch and perfusion cell-density histories at three scales, a 200 mL ambr 250 culture, a 2 L culture in a 3 L glass vessel, and a 2,000 L culture, and (iii) modeled cold feed additions to compare temperature recovery as culture volume increased.</p>
+<p>Both bench vessels maintained the target temperature for either culture profile without active cooling. Notably, the 2,000 L fed-batch heat load approached the vessel’s passive heat-loss capacity, and perfusion exceeded it. Namely, at 20 pW per viable cell, metabolic heat surpassed the approximately 0.72 kW heater-off limit at about 18 million cells/mL, so the perfusion culture required active cooling from day 6. More interestingly, cold feed boluses produced the same initial temperature drop at each scale when the feed-to-culture volume ratio was matched, yet recovery took 10–15 minutes through a bench heating element and 20–35 minutes through the 2,000 L jacket. Overall, these results suggest that heat removal, rather than heat supply, is the critical thermal requirement during scale-up, highlighting the importance of evaluating cooling capacity at the intended scale.</p>
+<nav class="project-outline" aria-label="On this page">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#heat-transfer-through-the-vessel">The thermal model</a></li>
+    <li><a href="#warm-up-before-inoculation">Media warm-up</a></li>
+    <li><a href="#two-temperature-measurements-two-control-loops">Temperature control</a></li>
+    <li><a href="#metabolic-heat-in-fed-batch-and-perfusion-cultures">Heat generated by cells</a></li>
+    <li><a href="#bench-scale-thermal-response">Bench scale</a></li>
+    <li><a href="#temperature-drop-and-recovery-after-feed-additions">Feeding and volume changes</a></li>
+    <li><a href="#cooling-requirements-during-scale-up">Cooling requirements during scale-up</a></li>
+    <li><a href="#calibration-and-experimental-validation">Validation and next steps</a></li>
+  </ol>
+</nav>
+<p><span id="how-heat-moves-through-the-vessel" aria-hidden="true"></span></p>
+<h2 id="heat-transfer-through-the-vessel">Heat transfer through the vessel</h2>
+<p>The model represents heat exchange among circulating jacket water, the steel wall, culture medium, headspace air, and the surrounding room. I treated the medium and headspace as well-mixed compartments with one bulk temperature each, whereas the wall temperature is resolved along the vessel height.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/xdr2000_mesh_3d.png" target="_blank" rel="noopener noreferrer" aria-label="Open the reactor overview figure at full size">
+    <img src="/seankim/xdr2000/xdr2000_mesh_3d.png" alt="Cutaway of the simplified Cytiva XDR-2000 L SUB model showing the water jacket, steel wall, 1,000 L of culture medium, and headspace air." width="2400" height="1839" decoding="async" fetchpriority="high">
+  </a>
+  <figcaption>Cutaway of the modeled vessel, approximately 1.22 m in diameter and 2.73 m high, with a 1,000 L fill.</figcaption>
+</figure>
+<p>Heat transfer from the jacket to the medium occurs through the steel wall and the single-use bag, while above the liquid level the wall exchanges heat with the headspace. In addition, the model accounts for conduction between neighboring wall sections and for heat loss from exposed surfaces to the room. The bag film and its contact with the steel are represented as thermal resistances rather than as a separate temperature state.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/heat_transfer_interactions.png?v=f1ba715716a9" target="_blank" rel="noopener noreferrer" aria-label="Open the heat-transfer interactions diagram at full size">
+    <img src="/seankim/xdr2000/heat_transfer_interactions.png?v=f1ba715716a9" alt="Thermal network connecting jacket water, steel wall mesh, culture medium, headspace air, and room. Resistor symbols represent bag-film and contact resistance; neighboring steel elements exchange heat by conduction." width="3652" height="1584" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Solid arrows show heat-exchange paths; dashed arrows mark the jacket-water supply and return. Resistor symbols represent bag-film and contact resistance. Room temperature and water-inlet conditions are inputs to the warm-up model.</figcaption>
+</figure>
+<details class="xdr-details">
+  <summary>Wall temperature discretization</summary>
+<p>For the illustrated 1,000 L case, I divided the steel wall into 185 horizontal bands with a nominal height of 15 mm and a modeled thickness of 3 mm. Each band represents a complete circumferential ring with one temperature, and its energy balance accounts for heat storage and exchange with neighboring bands and adjacent compartments.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/xdr2000_mesh_detail.png?v=bf646a3ff40a" target="_blank" rel="noopener noreferrer" aria-label="Open the thermal mesh detail figure at full size">
+    <img src="/seankim/xdr2000/xdr2000_mesh_detail.png?v=bf646a3ff40a" alt="Reactor cutaway and enlarged mesh detail showing one temperature per circumferential steel band and heat exchange between neighboring bands." width="4800" height="2700" loading="lazy" decoding="async">
+  </a>
+  <figcaption>The cutaway locates the selected wall bands; complete rings and an enlarged wall segment show their connections. The liquid and headspace remain well-mixed bulk states.</figcaption>
+</figure>
+</details>
+<h2 id="warm-up-before-inoculation">Warm-up before inoculation</h2>
+<p>I first simulated cell-free media warm-up with constant jacket-inlet conditions to examine heat transfer before introducing feedback control or metabolic heat.</p>
+<p>The reference case contained 1,000 L of medium initially at 4 °C, with jacket water supplied at 40 °C and 50 L/min and room temperature held at 20 °C. Under these conditions, the medium reached 36.5 °C after approximately 5 h 34 min.</p>
+<dl class="xdr-conditions" aria-label="Warm-up simulation settings and adjustable volume range">
+  <div><dt>Culture medium (adjustable volume)</dt><dd>400–2,000 L · 4 °C initially</dd></div>
+  <div><dt>Jacket inlet</dt><dd>40 °C · 50 L/min</dd></div>
+  <div><dt>Room temperature</dt><dd>20 °C</dd></div>
+  <div><dt>Liquid target</dt><dd>36.5 °C</dd></div>
+</dl>
+<p>The explorer opens at the reference volume and allows comparisons from 400 to 2,000 L in 1 L increments. Inlet conditions, initial temperatures, and room temperature remain fixed to isolate the effect of fill volume on time to target. Select a volume and press Simulate, then use playback or the time slider to inspect the temperature histories. The cutaway can be rotated by dragging; wall colors indicate the temperature of each steel band.</p>
+<figure class="xdr-explorer">
+  <iframe src="/seankim/xdr2000/index.html" title="Interactive bioreactor heat-transfer simulation: adjustable media volume, rotatable vessel, temperature curves, and time slider" width="800" loading="lazy" data-content-height="warm-up"></iframe>
+  <figcaption><a href="/seankim/xdr2000/index.html" target="_blank" rel="noopener noreferrer">Open the media warm-up explorer in a full window ↗</a></figcaption>
+</figure>
+<p>At eight hours, the 1,000 L case reached 38.6 °C in the liquid, 39.6 °C in the jacket water, and 34.0 °C in the headspace. The medium continued to warm past 36.5 °C because the jacket-inlet temperature remained constant, so maintaining the target requires feedback control of the heat supply.</p>
+<p><span id="two-temperature-measurements-two-control-loops" aria-hidden="true"></span></p>
+<h2 id="cascade-temperature-control">Cascade temperature control</h2>
+<p>I then introduced feedback control using a temperature-control unit (TCU) and two controllers arranged in cascade. The outer controller converts the difference between culture temperature and its setpoint into a jacket-temperature target, and the faster inner controller regulates the TCU from the jacket-temperature error. Water recirculates between the TCU and the jacket, where its temperature depends on circulation and heat exchange with the vessel, and the culture responds to the resulting heat transfer through the wall and bag.</p>
+<p>I compared two operating modes with the same cascade structure. In heating-only operation, the TCU can supply heat or reduce heater power to zero, whereas in heating and cooling mode it can also remove heat from the circulating water. These modes are labeled “Heating only” and “Heating + cooling” in the figures.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/bioreactor_thermal_system_3d.png?v=f5eb7f4bffe3" target="_blank" rel="noopener noreferrer" aria-label="Open the reactor and cascade-control rendering at full size">
+    <img src="/seankim/xdr2000/bioreactor_thermal_system_3d.png?v=f5eb7f4bffe3" alt="Cutaway single-use bioreactor with water jacket, straight supply and return pipes, a heating and cooling unit, and outer culture and inner jacket cascade controllers." width="3120" height="2520" loading="lazy" decoding="async">
+  </a>
+  <figcaption>The outer loop responds to culture temperature and the inner loop to jacket temperature; dashed lines represent measurement feedback. The rendering shows a 1,000 L fill with wall and bag layers enlarged for visibility.</figcaption>
+</figure>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/control_architecture.png?v=c790b73fc081" target="_blank" rel="noopener noreferrer" aria-label="Open the cascade temperature-control diagram at full size">
+    <img src="/seankim/xdr2000/control_architecture.png?v=c790b73fc081" alt="Cascade temperature-control diagram connecting the culture temperature setpoint, outer culture controller, jacket target, inner jacket controller, heating and cooling unit, circulating jacket water, and reactor, with culture and jacket measurement feedback and metabolic heat entering the culture." width="2160" height="2300" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Cascade control from the culture setpoint to the TCU. The jacket target is constrained to the permitted range before it is passed to the inner controller. Water circulates in both modes, but heat removal in heating-only operation depends on passive loss to the room. Metabolic heat enters the culture energy balance without changing the control structure.</figcaption>
+</figure>
+<h3 id="operating-conditions-and-equipment-limits">Operating conditions and equipment limits</h3>
+<p>The controlled XDR-2000 cases use the settings below. Inlet temperature is calculated from the TCU and recirculation loop, subject to the equipment’s power and temperature limits. I set the outer-loop reference tuning for each volume, while the inner jacket controller retains a fixed, fast tuning. The bench vessels use the heat-transfer paths and equipment described in the bench-scale comparison.</p>
+<dl class="xdr-conditions" aria-label="Shared model settings and equipment limits">
+  <div><dt>Culture volume</dt><dd>2,000 L · explorer also offers 400 and 1,000 L · feeding example starts at 1,500 L</dd></div>
+  <div><dt>Heating and cooling capacity</dt><dd>20 kW each</dd></div>
+  <div><dt>Jacket target range</dt><dd>10–40 °C</dd></div>
+  <div><dt>Jacket water flow</dt><dd>50 L/min</dd></div>
+  <div><dt>Room temperature</dt><dd>20 °C</dd></div>
+  <div><dt>Controller sample time</dt><dd>5 s</dd></div>
+  <div><dt>Outer-loop reference tuning at 2,000 L</dt><dd>P = 5.3 · T<sub>i</sub> = 132 min</dd></div>
+  <div><dt>Hold band</dt><dd>±0.2 °C around the setpoint</dd></div>
+</dl>
+<p>Holding cell-free medium at 36.5 °C requires about 0.75 kW of TCU heating in this model. The passive heat-loss limit for metabolic heat is slightly lower, at about 0.72 kW, calculated with the culture held at 36.5 °C and TCU power set to zero. The two values differ because TCU heating and heat generated within the culture produce different jacket and wall temperatures, and therefore different heat losses to the 20 °C room.</p>
+<p><span id="explore-the-temperature-response" aria-hidden="true"></span></p>
+<h2 id="controller-response-to-temperature-changes">Controller response to temperature changes</h2>
+<p>I examined the effects of controller tuning by varying proportional gain (P) and integral time (T<sub>i</sub>) in the outer culture controller. Increasing P produces a larger jacket-target adjustment for a given temperature error, while decreasing T<sub>i</sub> strengthens integral action on persistent error. In the explorer, each slider ranges from 0.25× to 3× the reference tuning for the selected volume, and the inner jacket controller remains at its reference tuning.</p>
+<p>To compare warm-up and cooling responses, I heated cell-free medium from 4 to 36.5 °C, held it, and then decreased the target to 33 °C at 16 hours, with each simulation covering 36 hours. I compared heating-only and heating–cooling operation at 400, 1,000, and 2,000 L, using overshoot and time outside the ±0.2 °C band to assess the response.</p>
+<p>At 2,000 L and the reference tuning, the heater operated at its 20 kW limit and the supply water at its 40 °C cap for most of warm-up, so equipment capacity rather than tuning limited the response, and culture temperature settled within the band after about 7 hours. Both control modes gave the same response until the target decreased. Active cooling then returned the culture to within ±0.2 °C of 33 °C in about 3 hours, compared with about 15 hours under heating-only operation, because heat removal in heating-only mode is limited to passive loss to the room. The biological comparisons below use a constant temperature target.</p>
+<figure class="xdr-explorer">
+  <iframe src="/seankim/thermal-control/index.html" title="Interactive controller tuning: compare culture and jacket temperature responses while adjusting proportional gain and integral time" width="800" loading="lazy" data-content-height="controller"></iframe>
+  <figcaption><a href="/seankim/thermal-control/index.html" target="_blank" rel="noopener noreferrer">Open the temperature-response explorer in a full window ↗</a></figcaption>
+</figure>
+<p><span id="metabolic-heat-fed-batch-and-perfusion" aria-hidden="true"></span></p>
+<h2 id="metabolic-heat-in-fed-batch-and-perfusion-cultures">Metabolic heat in fed-batch and perfusion cultures</h2>
+<p>To examine how cell growth changes the heating and cooling requirement, I applied two published CHO viable cell density (VCD) profiles to the 2,000 L model. I calculated metabolic heat at 20 pW per viable cell, a rate informed by direct CHO320 calorimetry reported by <a href="https://doi.org/10.1023/A:1008038515285">Guan and Kemp (1999)</a>, and applied the same rate to both profiles.</p>
+<div class="xdr-sources">
+  <section aria-label="Fed-batch thermal-load source">
+    <p class="eyebrow">Fed-batch</p>
+    <p class="xdr-source-name">NISTCHO clone 31, standard feeding</p>
+    <p>Published VCD means and standard deviations from Figure 1B and Supplemental File 4 of <a href="https://doi.org/10.1002/biot.70012">Dahodwala et al. (2025)</a>. These cultures were grown in spin tubes, at a substantially smaller scale than the modeled vessel.</p>
+    <dl>
+      <dt>Inoculum</dt><dd>0.3 million cells/mL (set)</dd>
+      <dt>Peak</dt><dd>17.9 million cells/mL on day 9</dd>
+      <dt>Day 14</dt><dd>13.0 million cells/mL at the end of the simulated window (the published run continues to 11.4 million cells/mL on day 17)</dd>
+      <dt>Peak heat at 2,000 L</dt><dd>0.72 kW</dd>
+    </dl>
+  </section>
+  <section aria-label="Perfusion thermal-load source">
+    <p class="eyebrow">Perfusion</p>
+    <p class="xdr-source-name">BRX#A, 1.8 L working volume at 36.5 °C</p>
+    <p>VCD digitized from Figure 1b of <a href="https://doi.org/10.1002/bit.28674">Zhang et al. (2024)</a>, a Merck study. The digitized values are approximate and describe a steep increase followed by fluctuations and a decline over four weeks.</p>
+    <dl>
+      <dt>Inoculum</dt><dd>0.5 million cells/mL (assumed)</dd>
+      <dt>Peak</dt><dd>102 million cells/mL on day 15</dd>
+      <dt>End</dt><dd>about 50 million cells/mL on day 28</dd>
+      <dt>Peak heat at 2,000 L</dt><dd>4.08 kW</dd>
+    </dl>
+  </section>
+</div>
+<p>Linear interpolation preserves each profile’s timing, peaks, and decline. The fed-batch simulation covers the first 14 days of the published history, matching the feeding scenarios below, while the perfusion simulation covers the full 28 days. Both cases use a constant 36.5 °C setpoint, the reference tuning, and the equipment limits above. Because the source cultures differ in cell line and process, their VCD histories define two thermal-load scenarios rather than a controlled biological comparison.</p>
+<p>At 20 pW per cell and 2,000 L, the approximately 0.72 kW heater-off limit corresponds to about 18 million cells/mL. Notably, the fed-batch peak remains just below this density, whereas the perfusion profile exceeds it around day 6.</p>
+<p>Culture volume remains fixed at 2,000 L in this comparison, so changing metabolic heat is the only disturbance; scheduled feed additions and their effects on volume and temperature are examined in the <a href="#temperature-drop-and-recovery-after-feed-additions">Feeding</a> section.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/cho_profile_comparison_20pw.png?v=839ad5d054ee" target="_blank" rel="noopener noreferrer" aria-label="Open the fed-batch and perfusion cell density and metabolic heat comparison at full size">
+    <img src="/seankim/xdr2000/cho_profile_comparison_20pw.png?v=839ad5d054ee" alt="Top: published NISTCHO fed-batch viable cell density peaks near 18 million cells/mL within the 14-day simulated window, while digitized Merck perfusion viable cell density peaks near 102 million cells/mL over 28 days. Bottom: the corresponding metabolic heat at 20 pW per cell and 2,000 L peaks near 0.7 kW for fed-batch and 4 kW for perfusion." width="1944" height="1116" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Viable cell density (top) and the resulting metabolic heat at 20 pW per viable cell and 2,000 L (bottom). Fed-batch shows published NISTCHO means with one-standard-deviation error bars where available; perfusion shows digitized BRX#A readings. Lines interpolate between source observations.</figcaption>
+</figure>
+<p><span id="fed-batch-the-heater-backs-off-as-the-cells-grow" aria-hidden="true"></span></p>
+<p><span id="fed-batch-heating-demand-decreases-with-cell-growth" aria-hidden="true"></span></p>
+<h2 id="heating-demand-during-fed-batch-culture">Heating demand during fed-batch culture</h2>
+<p>Both control modes maintained 36.5 °C throughout the 14-day fed-batch simulation at 20 pW per cell. Culture-temperature deviations were not visible at the scale of the ±0.2 °C band, although jacket temperature changed with cell density. As metabolic heat approached its 716 W peak, heater power decreased and the jacket water stabilized about 0.6 °C below the culture, which allowed heat to pass from the culture through the wall and jacket to the room. In fact, the peak load was less than 1% below the approximately 722 W heater-off limit, leaving almost no heating demand at peak density. Active cooling was therefore not required, and the two control modes produced overlapping responses.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/nistcho_fedbatch_temperature_20pw.png?v=0a56c59d4e59" target="_blank" rel="noopener noreferrer" aria-label="Open the constant-temperature fed-batch comparison at full size">
+    <img src="/seankim/xdr2000/nistcho_fedbatch_temperature_20pw.png?v=0a56c59d4e59" alt="Overlapping culture and jacket temperature responses for heating-only and heating/cooling during a 14-day NISTCHO fed-batch thermal scenario at a constant 36.5 degree setpoint, 2000 L, and 20 pW per viable cell." width="1944" height="1116" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Fed-batch at a constant 36.5 °C target, with 20 pW per viable cell and a fixed 2,000 L volume. Both control modes produce the same response because active cooling is not required. The shaded band marks ±0.2 °C around the setpoint. Jacket temperature decreases as metabolic heat rises and increases as cell density declines.</figcaption>
+</figure>
+<p>Heating-only operation was sufficient for this fed-batch profile, but peak metabolic heat was so close to the passive heat-loss limit that a modest increase in per-cell heat, room temperature, or peak cell density would create a cooling requirement.</p>
+<p><span id="perfusion-cooling-is-required" aria-hidden="true"></span></p>
+<h2 id="cooling-requirement-during-perfusion-culture">Cooling requirement during perfusion culture</h2>
+<p>The perfusion profile exceeded passive heat-loss capacity around day 6, at approximately 18 million cells/mL. At the same 20 pW per cell, metabolic heat surpassed the approximately 0.72 kW heater-off limit and peaked above 4 kW, so reducing heater power to zero was insufficient to maintain the 36.5 °C setpoint. More interestingly, in heating-only operation the culture temperature departed from the setpoint shortly after day 6 and reached the 40 °C simulation stop on day 7.7, whereas with active cooling it remained within the band for the full 28 days while the jacket water fell to about 33 °C at peak load. I stopped the heating-only simulation at 40 °C because the source VCD history, measured at 36.5 °C, does not describe cellular responses to overheating.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/zhang2024_perfusion_temperature_20pw.png" target="_blank" rel="noopener noreferrer" aria-label="Open the perfusion culture and jacket temperature comparison at full size">
+    <img src="/seankim/xdr2000/zhang2024_perfusion_temperature_20pw.png" alt="Heating and cooling holds the modeled perfusion culture near 36.5 degrees Celsius as jacket temperature falls toward 33 degrees. Heating-only reaches the 40 degree simulation stop around day 7.7." width="1944" height="1116" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Perfusion at a constant 36.5 °C target, with 20 pW per viable cell and a fixed 2,000 L volume. The shaded band marks ±0.2 °C. Heating-only ends at the configured 40 °C culture stop.</figcaption>
+</figure>
+<p><span id="bench-scale-the-same-cell-profiles-different-heat-paths" aria-hidden="true"></span></p>
+<h2 id="bench-scale-thermal-response">Bench-scale thermal response</h2>
+<p>To examine the effect of vessel scale, I applied the same 14-day fed-batch and 28-day perfusion histories at fixed culture volumes of 2 L and 200 mL, again at 20 pW per viable cell and a constant 36.5 °C target. Each culture started at controlled equilibrium with metabolic heat as the only changing load, as in the 2,000 L comparison; feed additions are examined in the <a href="#temperature-drop-and-recovery-after-feed-additions">Feeding</a> section.</p>
+<p><span id="how-the-bench-controllers-work" aria-hidden="true"></span></p>
+<h3 id="bench-vessel-control">Bench vessel control</h3>
+<p>Each bench model uses a single controller that regulates element power directly from culture temperature, without a second loop for jacket-water temperature. The 3 L glass vessel receives heat through an external blanket, whereas the ambr 250 receives heat through a holder block contacting its tapered polycarbonate vessel. The element and exposed vessel surfaces, including the base of the 3 L vessel, exchange heat with the room.</p>
+<dl class="xdr-conditions" aria-label="Bench vessel conditions and controller assumptions">
+  <div><dt>3 L glass vessel</dt><dd>2 L culture · 110 W blanket · heating only</dd></div>
+  <div><dt>ambr 250</dt><dd>200 mL culture · assumed 40 W heating/cooling block</dd></div>
+  <div><dt>Element temperature ceilings</dt><dd>80 °C blanket · assumed 60 °C block</dd></div>
+  <div><dt>Shared culture conditions</dt><dd>36.5 °C target · 20 °C room · 20 pW/cell</dd></div>
+</dl>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/bench/bench_control_architecture.png?v=354694fc961e" target="_blank" rel="noopener noreferrer" aria-label="Open the control diagrams for the 3 L and ambr 250 bench reactors at full size">
+    <img src="/seankim/xdr2000/bench/bench_control_architecture.png?v=354694fc961e" alt="Two bench control diagrams. In each, culture temperature feeds back to a single PI controller that commands limited element power. The 3 L vessel uses a heating blanket and glass wall; the ambr 250 uses a heating and cooling block and polycarbonate wall. Cell heat enters the culture and surfaces exchange heat with the room." width="2160" height="2160" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Bench temperature-control architectures. A single proportional–integral (PI) controller regulates element power using culture-temperature feedback. The 3 L blanket provides heating only, whereas the ambr block permits heating and cooling. Element power and the assumed temperature ceilings limit controller output. The 2,000 L model includes an additional feedback loop for jacket temperature.</figcaption>
+</figure>
+<h3 id="fed-batch-at-bench-scale">Fed-batch at bench scale</h3>
+<p>Neither bench culture required active cooling during the 14-day fed-batch simulation. Peak metabolic heat was about 0.716 W at 2 L and 0.0716 W at 200 mL, with maximum culture-temperature errors below 0.001 °C. As metabolic heat increased, the controller reduced heating power and the blanket or block temperature decreased, but heating power remained positive because passive heat-loss capacity far exceeded the metabolic load at both bench scales. In contrast, the same profile at 2,000 L approached the passive heat-loss limit.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/bench/fed_batch_temperature_20pw.png?v=62863da37ba4" target="_blank" rel="noopener noreferrer" aria-label="Open the fixed-volume bench fed-batch temperature comparison at full size">
+    <img src="/seankim/xdr2000/bench/fed_batch_temperature_20pw.png?v=62863da37ba4" alt="Two-column bench fed-batch comparison: culture temperatures stay at 36.5 degrees while the heating blanket at 2 L and holder block at 200 mL respond to cell-generated heat over 14 days." width="1944" height="1116" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Culture temperature (top) and blanket or holder-block temperature (bottom), with a ±0.2 °C culture band. The 3 L vessel provides heating only; the ambr controller has cooling available but applies none. Volumes remain fixed.</figcaption>
+</figure>
+<h3 id="perfusion-at-bench-scale">Perfusion at bench scale</h3>
+<p>The high-density perfusion profile also remained within the hold band at both bench scales, with maximum culture-temperature errors below 0.01 °C. Peak metabolic heat reached 4.08 W at 2 L and 0.408 W at 200 mL, and both controllers supplied heat throughout the run without active cooling. In contrast, the same cell density and per-cell heat produced 4.08 kW at 2,000 L, exceeding passive heat-loss capacity at 36.5 °C by more than fivefold.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/xdr2000/bench/perfusion_temperature_20pw.png" target="_blank" rel="noopener noreferrer" aria-label="Open the fixed-volume bench perfusion temperature comparison at full size">
+    <img src="/seankim/xdr2000/bench/perfusion_temperature_20pw.png" alt="Two-column bench perfusion comparison: the 2 L and 200 mL cultures remain near 36.5 degrees for the full 28-day source profile while blanket and block temperatures respond to changing cell heat." width="1944" height="1116" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Fixed-volume simulation using the same Zhang BRX#A profile applied at 2,000 L. Both bench cases complete all 28 days with positive heater power and no active cooling.</figcaption>
+</figure>
+<p>The 3D playback below shows simulated temperature changes during fed-batch and perfusion across the three vessel scales.</p>
+<figure class="xdr-explorer">
+  <iframe src="/seankim/bench-heating/index.html?v=b63dd8d75b76#vessel=applikon3l&#x26;mode=controlled" title="Temperature simulation viewer: warm-up, fed-batch with feed boluses, and perfusion for the 3 L, ambr 250, and XDR-2000 vessels with 3D vessel playback" width="800" loading="lazy" data-content-height="vessels"></iframe>
+  <figcaption><a href="/seankim/bench-heating/index.html?v=b63dd8d75b76#vessel=applikon3l&#x26;mode=controlled" target="_blank" rel="noopener noreferrer">Open the simulation viewer in a full window ↗</a></figcaption>
+</figure>
+<p><span id="feeding-when-the-culture-volume-changes" aria-hidden="true"></span></p>
+<p><span id="feeding-temperature-drop-and-recovery" aria-hidden="true"></span></p>
+<h2 id="temperature-drop-and-recovery-after-feed-additions">Temperature drop and recovery after feed additions</h2>
+<p>Cold feed additions increase culture volume while transiently reducing medium temperature. I used the day-6 bolus in the 14-day NISTCHO fed-batch simulation to compare this response across the ambr 250, the 3 L glass vessel, and the XDR-2000, with blue and orange curves representing feed temperatures of 4 °C and 20 °C, respectively.</p>
+<p>At the same feed-to-culture volume ratio, the initial temperature drop was independent of vessel scale: about 0.89 °C for 4 °C feed and 0.45 °C for 20 °C feed. However, recovery differed markedly between the bench vessels and the XDR-2000. Both bench vessels returned to the ±0.2 °C band in about 15 minutes with 4 °C feed and 10 minutes with 20 °C feed, whereas the XDR-2000 required approximately 35 and 20 minutes. Such slower recovery most likely reflects the lower heating capacity per liter of the 2,000 L jacket. Warmer feed therefore reduced both the initial temperature drop and the time outside the band.</p>
+<figure class="xdr-figure">
+  <a href="/seankim/fedbatch-feed/feed_scale_comparison.png?v=ba06524b20ad" target="_blank" rel="noopener noreferrer" aria-label="Open the three-scale feed bolus comparison at full size">
+    <img src="/seankim/fedbatch-feed/feed_scale_comparison.png?v=ba06524b20ad" alt="Three panels comparing the day-6 feed bolus in the ambr 250, the 3 L vessel, and the XDR-2000. Culture temperature drops about 0.89 degrees for 4 degree feed and 0.45 degrees for 20 degree feed in every vessel, then returns to the target band in about 15 and 10 minutes at bench scale, respectively, versus 35 and 20 minutes in the XDR-2000." width="2376" height="827" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Day-6 feed addition at time zero; dashed line: 36.5 °C setpoint; shaded region: ±0.2 °C band. Arrows mark approximate times to re-enter the band. Each cell-free bolus is 3 % of starting volume (5.4 mL for 180 mL, 60 mL for 2 L, and 45 L for 1,500 L), and two earlier feeds have increased the volume by 6 % before this event.</figcaption>
+</figure>
+<p><span id="why-cooling-becomes-a-scale-up-requirement" aria-hidden="true"></span></p>
+<h2 id="cooling-requirements-during-scale-up">Cooling requirements during scale-up</h2>
+<p>The difference in cooling requirements reflects the balance between metabolic heat generation and passive heat loss at each scale. Both bench vessels maintained the target without active cooling, whereas the 2,000 L fed-batch load approached the passive heat-loss limit and perfusion exceeded it. Such a difference most likely originates from the surface-area-to-volume ratio: at the same cell density, metabolic heat increases in proportion to culture volume, while surface area increases more slowly, so passive heat loss per liter decreases with scale.</p>
+<p>The table compares passive heat-loss capacity with culture held at 36.5 °C in a 20 °C room. Values are calculated at steady state with heating and active cooling off, and are expressed per liter of culture (W/L). They include the modeled wall, heating element or jacket, and headspace heat-transfer paths.</p>
+<div class="xdr-experiment-plan xdr-scale-table" role="region" aria-label="Heat released to the room at each vessel scale" tabindex="0">
+  <table>
+    <caption>Steady heat loss: culture at 36.5 °C, room at 20 °C, heating and active cooling off.</caption>
+    <thead><tr><th scope="col">Vessel / culture volume</th><th scope="col">Culture-contact surface area (cm²/L)</th><th scope="col">Passive heat-loss capacity (W/L)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ambr 250 / 200 mL</th><td>786</td><td>14.4</td></tr>
+      <tr><th scope="row">3 L glass vessel / 2 L</th><td>359</td><td>5.60</td></tr>
+      <tr><th scope="row">XDR-2000 / 2,000 L</th><td>37.1</td><td>0.361</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Namely, the prescribed cell-density histories generate peak loads of 0.358 W/L for fed-batch and 2.04 W/L for perfusion. Both are well below the bench vessels’ passive heat-loss capacities of 5.60 and 14.4 W/L, allowing temperature control through reduced heater power alone, whereas at 2,000 L the fed-batch load approaches the 0.361 W/L capacity and perfusion exceeds it more than fivefold.</p>
+<p>However, the vessels also differ in geometry, material, and heat-transfer path, so their heat-loss capacities reflect these combined effects rather than surface area alone.</p>
+<details class="xdr-details">
+  <summary>Geometry and heat-transfer relationships</summary>
+<p>For geometrically similar vessels, area scales with length squared and volume with length cubed: <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi mathvariant="normal">/</mi><mi>V</mi><mo>∝</mo><msup><mi>V</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">A/V \propto V^{-1/3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">A</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∝</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.888em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.888em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">1/3</span></span></span></span></span></span></span></span></span></span></span></span>. A tenfold increase in volume reduces surface area per liter to about 46% of its original value. At the same cell density and per-cell metabolism, total heat generation increases directly with volume.</p>
+<p>Heat removal also depends on the heat-transfer coefficient and the temperature difference to the room, as expressed by <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>Q</mi><mo>˙</mo></mover><mo>=</mo><mi>U</mi><mi>A</mi><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\dot Q = UA\Delta T</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1146em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9202em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal">Q</span></span><span style="top:-3.2523em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.0556em;"><span class="mord">˙</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">U</span><span class="mord mathnormal">A</span><span class="mord">Δ</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span></span>. Wall, contact, and fluid-film resistances contribute to the overall conductance. The table’s heat-loss values are calculated from the full thermal network at steady state. <a href="https://web.mit.edu/16.unified/www/FALL/thermodynamics/notes/node123.html">Heat-transfer basis</a>.</p>
+</details>
+<p>Collectively, these results show that a process that never needs cooling at bench scale can require it at 2,000 L, and that the fed-batch case sits close enough to the passive limit that a warmer room, higher cell density, or greater per-cell heat could push it over. Cooling requirements should therefore be evaluated at the intended scale against the expected thermal load and required temperature shifts, using calibrated heat-transfer and biological inputs.</p>
+<h2 id="calibration-and-experimental-validation">Calibration and experimental validation</h2>
+<p>The limitations of this study arise from the simplifications required to build the model without vessel-specific measurements. While the geometry, material properties, TCU capacity, water inventory, piping, and sensor positions are schematic inputs rather than measured values, the model preserves the heat-transfer paths that distinguish a jacketed 2,000 L vessel from a bench heating element or block. In addition, the 20 pW per cell rate was not measured for either source culture, the cell-density histories are prescribed and do not respond to the simulated temperature, and the feed simulations assume instantaneous, complete mixing while sampling, bleeding, and perfusion harvest streams are not modeled. The small calculated temperature errors at bench scale therefore reflect idealized thermal responses rather than sensor accuracy or equipment performance, and the fed-batch result applies to the specified thermal conditions rather than to fed-batch cultures in general. As such, vessel-specific calibration and independent measurements are needed to evaluate these predictions.</p>
+<p>The proposed study uses cell-free heating and cooling experiments to estimate uncertain parameters, followed by separate runs to test predictions. Heating and cooling tests across working volumes, with repeated reference runs, have precedent in <a href="https://cdn.cytivalifesciences.com/api/public/content/digi-23201-pdf">Cytiva’s XDR characterization study</a>, and the experiment matrix below applies this approach to the XDR model.</p>
+<h3 id="measurements">Measurements</h3>
+<p>Liquid temperature is recorded at multiple positions to test whether a single bulk temperature adequately represents the culture medium, and synchronized with jacket inlet and outlet temperatures, jacket flow, accessible wall temperatures, headspace temperature, and room temperature. Fill volume, agitation, and bag installation are documented, and sensor offsets and response times are checked before testing.</p>
+<p>Measured jacket conditions then provide boundary inputs for the thermal model. Applying measured inlet histories is a planned extension of the constant-inlet warm-up model; the controller explorer currently calculates inlet conditions from the modeled TCU and circulation loop.</p>
+<h3 id="proposed-experiment-matrix">Proposed experiment matrix</h3>
+<div class="xdr-experiment-plan" role="region" aria-label="Proposed calibration and validation experiment matrix" tabindex="0">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Experiment</th><th>Proposed conditions</th><th>Purpose</th></tr></thead><tbody><tr><td>Reference calibration</td><td>At 1,000 L, perform three independent cycles of heating from 20 to 36.5 °C, an elevated-temperature hold, and cooling to 20 °C. Keep agitation consistent; include a separate bag installation among the repeats.</td><td>Fit effective heat-transfer and environmental-loss parameters, and quantify repeatability and bag-contact variability.</td></tr><tr><td>Jacket-flow sensitivity</td><td>At 1,000 L, repeat a heating/cooling cycle at a second flow within the installed unit’s operating limits. Log actual inlet conditions and flow.</td><td>Test whether the assumed jacket-side transfer adequately represents changes in circulation. Use these data during model development.</td></tr><tr><td>Independent fill-volume validation</td><td>Reserve two heating/cooling cycles each at 400 L and 2,000 L. Freeze the model and fitted parameters before predicting these complete runs.</td><td>Test whether parameters estimated at 1,000 L predict heating and cooling at 400 L and 2,000 L in the same vessel, without refitting.</td></tr></tbody></table>
+</div>
+<p>Commissioning begins with water or a defined aqueous surrogate, and subsequent experiments evaluate predictions with representative medium of measured thermal properties, since water-based calibration alone does not establish accuracy for every medium. The proposed temperatures and flow changes depend on the installed temperature-control unit’s capability.</p>
+<p>The same approach applies to the bench vessels, where blanket or block temperatures, vessel contact, and exposure to the room would test the heat-loss assumptions used in the scale comparison.</p>
+<p><span id="next-steps-toward-a-coupled-culture-model" aria-hidden="true"></span></p>
+<h2 id="coupling-temperature-and-culture-dynamics">Coupling temperature and culture dynamics</h2>
+<p>The current simulations impose cell-density histories independently of the predicted temperature, so they cannot predict how a temperature change affects the culture and, in turn, its metabolic heat. Coupling these responses requires temperature-dependent cellular kinetics together with measured equipment behavior. On the equipment side, measurements of TCU capacity, sensor response, controller tuning, bag or block contact, and room heat losses would constrain the model, and heating, cooling, and temperature-shift experiments across working volumes would test the predicted thermal capacity and the time required to reach a new target.</p>
+<p>On the biological side, metabolic heat could be estimated from oxygen uptake rate (OUR), initially using roughly 450–500 kJ of heat released per mol O₂ consumed as an aerobic approximation. <a href="https://doi.org/10.1016/0005-2728(90)90164-Y">Gnaiger and Kemp (1990)</a> discuss the relationship between heat production, oxygen consumption, and aerobic and anaerobic contributions in cultured mammalian cells, and this estimate would need to be evaluated against cell-specific metabolism, including heat production not captured by oxygen uptake alone. Coupling metabolic heat to temperature-dependent growth, death, and productivity kinetics would then allow a shift from 36.5 to 33 °C, for example, to change both heat transfer and culture kinetics. Finally, sampling, bleeding, feeds delivered over a finite time, and perfusion inlet and harvest streams would add volume and sensible-heat terms to the culture energy balance, agitation heat and evaporative cooling would add further terms, and temperature-dependent O₂ and CO₂ solubility, the volumetric mass-transfer coefficient (<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mi>L</mi></msub><mi>a</mi></mrow><annotation encoding="application/x-tex">k_La</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0315em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord mathnormal">a</span></span></span></span>), and CO₂/bicarbonate equilibria would connect the thermal model with gas transfer, pCO₂, and pH. The resulting model could be used to examine how a temperature change affects both gas transfer and the thermal load generated by the culture.</p>  </div>  </article> </main><footer class="footer"> <span class="body-xs">© 2026 Sean Kim</span> <div class="footer-actions"> <a href="/seankim/copyright/">Copyright &amp; reuse</a> <a href="/seankim/privacy/">Privacy</a> <a href="mailto:bk525@cornell.edu">Contact</a> <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch color theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-sun">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+	<path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+</svg></svg><span>Theme</span></button> </div> </footer></div></div> </body></html> <script type="module" src="/seankim/_astro/BaseDetail.astro_astro_type_script_index_0_lang.DfDGmDiM.js"></script>

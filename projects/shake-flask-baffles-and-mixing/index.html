@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en" style="--lightBg:#ffffff;--lightFg:#192c36;--lightAccent:#236775;--lightMuted:#576770;--lightBorder:#dce4e8;--lightSurface:#f4f7f8;--darkBg:#141e26;--darkFg:#e5edf1;--darkAccent:#83cbd3;--darkMuted:#a9bbc5;--darkBorder:#344752;--darkSurface:#1a2933"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><link rel="icon" type="image/svg+xml" href="/seankim/favicon.svg"><link rel="canonical" href="https://seankimism.github.io/seankim/projects/shake-flask-baffles-and-mixing/"><title>Shake-flask baffles and mixing | Sean Kim</title><meta name="description" content="A CFD comparison of mixing, local shear and calculated surface kLa in plain and four-baffle 250 mL flask models."><meta name="author" content="Byumsu “Sean” Kim"><meta name="robots" content="index, follow"><meta name="google-site-verification" content="_k0GbZlBugSEW4kkCvH0oA9K9VWCdxyb8pCO4mV6Gk8"><meta property="og:type" content="article"><meta property="og:site_name" content="Sean Kim"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://seankimism.github.io/seankim/projects/shake-flask-baffles-and-mixing/"><meta property="og:title" content="Shake-flask baffles and mixing | Sean Kim"><meta property="og:description" content="A CFD comparison of mixing, local shear and calculated surface kLa in plain and four-baffle 250 mL flask models."><meta property="og:image" content="https://seankimism.github.io/seankim/images/social-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Byumsu “Sean” Kim, bioprocess engineer: upstream process development, digital twins, and tissue engineering."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Shake-flask baffles and mixing | Sean Kim"><meta name="twitter:description" content="A CFD comparison of mixing, local shear and calculated surface kLa in plain and four-baffle 250 mL flask models."><meta name="twitter:image" content="https://seankimism.github.io/seankim/images/social-card.png"><meta name="twitter:image:alt" content="Byumsu “Sean” Kim, bioprocess engineer: upstream process development, digital twins, and tissue engineering."><script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://seankimism.github.io/seankim/#person","name":"Byumsu Sean Kim","givenName":"Byumsu","familyName":"Kim","alternateName":["Sean Kim","Byumsu Kim"],"url":"https://seankimism.github.io/seankim/","image":"https://seankimism.github.io/seankim/images/sean-kim.jpg","jobTitle":"Lead Scientist, Upstream R&D","worksFor":{"@type":"Organization","name":"Lonza Biologics"},"description":"Byumsu “Sean” Kim is a bioprocess engineer specializing in upstream process development, process analytical technology, computational modeling, and tissue engineering.","knowsAbout":["Bioprocess development","Upstream cell culture","Process analytical technology","Bioreactor scale-up","Digital twins","Cartilage tissue engineering","Biomechanics"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Cornell University"},{"@type":"CollegeOrUniversity","name":"Purdue University"}],"sameAs":["https://www.linkedin.com/in/byumsukim","https://scholar.google.com/citations?user=WE92tgwAAAAJ","https://github.com/seankimism"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://seankimism.github.io/seankim/projects/shake-flask-baffles-and-mixing/","headline":"Shake-flask baffles and mixing","description":"A CFD comparison of mixing, local shear and calculated surface kLa in plain and four-baffle 250 mL flask models.","url":"https://seankimism.github.io/seankim/projects/shake-flask-baffles-and-mixing/","mainEntityOfPage":"https://seankimism.github.io/seankim/projects/shake-flask-baffles-and-mixing/","author":{"@type":"Person","@id":"https://seankimism.github.io/seankim/#person","name":"Byumsu Sean Kim","url":"https://seankimism.github.io/seankim/"},"keywords":"Shake flasks, CFD, Mixing, Shear, Oxygen transfer, Baffle geometry","sourceOrganization":{"@type":"Organization","name":"Independent project"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://seankimism.github.io/seankim/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://seankimism.github.io/seankim/projects/"},{"@type":"ListItem","position":3,"name":"Bioprocess modeling","item":"https://seankimism.github.io/seankim/projects/bioprocess-modeling/"},{"@type":"ListItem","position":4,"name":"Shake-flask baffles and mixing","item":"https://seankimism.github.io/seankim/projects/shake-flask-baffles-and-mixing/"}]}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="10da1a39-df97-4527-93d6-603c889bee35" data-domains="seankimism.github.io"></script><script>(function(){const projectId = "zyo1fvvpcq";
+const hostname = "seankimism.github.io";
+
+        // Keep one recorder across Astro navigations and leave regional consent defaults intact.
+        if (location.hostname === hostname && !window.clarity &&
+            !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+          window.clarity = function () {
+            (window.clarity.q ||= []).push(arguments);
+          };
+          const tag = document.createElement('script');
+          tag.async = true;
+          tag.src = 'https://www.clarity.ms/tag/' + projectId;
+          document.head.appendChild(tag);
+        }
+      })();</script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/seankim/_astro/ClientRouter.astro_astro_type_script_index_0_lang.j56hQv-j.js"></script><script>
+      function applyPreferredTheme() {
+        let theme;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      }
+      applyPreferredTheme();
+      document.addEventListener('astro:after-swap', applyPreferredTheme);
+    </script><script type="module">function a(){const e=document.getElementById("theme-toggle");if(!e||e.dataset.connected)return;e.dataset.connected="true";const t=()=>e.setAttribute("aria-label",`Switch to ${document.documentElement.dataset.theme==="dark"?"light":"dark"} theme`);t(),e.addEventListener("click",()=>{const n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("theme",n)}catch{}t()})}document.addEventListener("astro:page-load",a);</script><script type="module">document.addEventListener("click",r=>{if(!(r.target instanceof Element))return;const n=r.target.closest(".youtube-player__button");if(!(n instanceof HTMLButtonElement))return;const t=n.closest(".youtube-player[data-youtube-id]"),o=t?.dataset.youtubeId;if(!t||!o||!/^[A-Za-z0-9_-]{11}$/.test(o))return;const e=document.createElement("iframe");e.src=`https://www.youtube-nocookie.com/embed/${o}?autoplay=1`,e.title=t.dataset.youtubeTitle||"Bioreactor simulation",e.allow="autoplay; encrypted-media; picture-in-picture; fullscreen",e.allowFullscreen=!0,e.referrerPolicy="strict-origin-when-cross-origin",e.tabIndex=0,t.replaceChildren(e),e.focus()});</script><link rel="stylesheet" href="/seankim/_astro/BaseLayout.yN1xgmxp.css"></head> <body> <a class="skip-link" href="#main-content">Skip to content</a> <div class="site-shell"><aside class="sidebar profile-sidebar" aria-label="Profile and contact"> <a class="profile-avatar" href="/seankim/" aria-label="Sean Kim home"> <img class="profile-photo" src="/seankim/images/sean-kim.jpg" alt="Portrait of Byumsu “Sean” Kim" width="116" height="116" decoding="async"> </a> <div class="profile-content"> <a class="sidebar-name profile-name" href="/seankim/">Sean Kim</a>  <p class="sidebar-bio">Bioprocess Engineer</p>  <div class="profile-socials"> <a class="social-link" href="https://www.linkedin.com/in/byumsukim" aria-label="Sean Kim on LinkedIn" title="Sean Kim on LinkedIn" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M8 11v5" />
+	<path d="M8 8v.01" />
+	<path d="M12 16v-5" />
+	<path d="M16 16v-3a2 2 0 1 0 -4 0" />
+	<path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+</svg></svg></a><a class="social-link" href="https://scholar.google.com/citations?user=WE92tgwAAAAJ" aria-label="Sean Kim on Google Scholar" title="Sean Kim on Google Scholar" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-school">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" />
+	<path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" />
+</svg></svg></a><a class="social-link" href="mailto:bk525@cornell.edu" aria-label="Email Sean Kim" title="Email Sean Kim" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-mail">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
+	<path d="M3 7l9 6l9 -6" />
+</svg></svg></a> </div> </div> <nav class="page-contents" aria-label="On this page"> <p>On this page</p> <ol><li><a href="#matched-flasks-and-conditions">Matched flasks and conditions</a></li><li><a href="#flask-geometries">Flask geometries</a></li><li><a href="#local-shear">Local shear</a></li><li><a href="#calculated-surface-kla">Calculated surface kLa</a></li><li><a href="#plain-vs-baffled-comparisons">Plain vs baffled comparisons</a></li><li><a href="#surface-concentration-videos">Surface concentration videos</a></li><li><a href="#whole-volume-mixing-onsets">Whole-volume mixing onsets</a></li><li><a href="#sneak-peek-what-im-working-on">Sneak peek: what I’m working on</a></li></ol> </nav> </aside><div class="main-content"><nav class="navbar" aria-label="Main navigation"><ul class="nav-links"> <li><a href="/seankim/" class="nav-link inactive">About<span class="nav-link-line"></span></a></li><li><a href="/seankim/projects/" class="nav-link active" aria-current="page">Projects<span class="nav-link-line"></span></a></li><li><a href="/seankim/publications/" class="nav-link inactive">Publications<span class="nav-link-line"></span></a></li><li><a href="/seankim/cv/" class="nav-link inactive">CV<span class="nav-link-line"></span></a></li> </ul></nav><main id="main-content" class="main-body"> <a class="detail-back" href="/seankim/projects/bioprocess-modeling/">← Bioprocess modeling</a> <article><h1 class="detail-heading">Shake-flask baffles and mixing</h1> <div class="detail-meta"> <div class="project-meta"><span>Independent project</span><span>October 2026</span></div>  <ul class="topic-list" aria-label="Topics"><li>Shake flasks</li><li>CFD</li><li>Mixing</li><li>Shear</li><li>Oxygen transfer</li><li>Baffle geometry</li></ul> </div>  <div class="prose">   <p class="project-lede">I built this study to understand how baffle geometry changes liquid motion, mixing and shear in shake flasks. I compared pressed and V-fold baffles with their matching plain controls at the same fill and shaking conditions, then used my surface oxygen-transfer model to explore transfer at the moving interface. The results are preliminary.</p>
+<nav class="project-outline" aria-label="On this page">
+  <p>On this page</p>
+  <ol>
+    <li><a href="#flask-geometries">Flask geometries</a></li>
+    <li><a href="#local-shear">Local shear</a></li>
+    <li><a href="#calculated-surface-kla">Calculated surface kLa</a></li>
+    <li><a href="#plain-vs-baffled-comparisons">Comparison bars</a></li>
+    <li><a href="#surface-concentration-videos">Startup mixing videos</a></li>
+    <li><a href="#whole-volume-mixing-onsets">Mixing onsets</a></li>
+    <li><a href="#sneak-peek-what-im-working-on">Sneak peek</a></li>
+  </ol>
+</nav>
+<h2 id="matched-flasks-and-conditions">Matched flasks and conditions</h2>
+<p>I modeled two 250 mL flask shapes, one with four pressed baffles and one with four V-fold baffles. Each has a matching plain control so I can examine the effect of adding baffles within that flask shape. I could not verify the internal baffle dimensions against manufacturer drawings or measurements, so I use these as research geometries.</p>
+<dl class="xdr-conditions">
+  <div><dt>Nominal flask size</dt><dd>250 mL</dd></div>
+  <div><dt>Water fill</dt><dd>60 mL</dd></div>
+  <div><dt>Shaking speed</dt><dd>125 rpm</dd></div>
+  <div><dt>Orbit</dt><dd>25 mm diameter</dd></div>
+  <div><dt>Temperature</dt><dd>36.5 °C</dd></div>
+  <div><dt>Initial tracer tag</dt><dd>1 mL-equivalent of existing water</dd></div>
+</dl>
+<p>For the mixing study, I tagged a small central region at the liquid surface while the flask was stationary, then started shaking. The tag represents 1 mL of the existing water, so the total fill stays at 60 mL. This lets me follow how an initial localized dose spreads without introducing a feed jet or changing the liquid volume.</p>
+<h2 id="flask-geometries">Flask geometries</h2>
+<p>Rotate and zoom the paired models to compare their shapes. The vertical cutaway starts enabled so you can look inside; adjust its angle and position to inspect the baffles at the base.</p>
+<h3 id="pressed-baffles">Pressed baffles</h3>
+<div class="flask-viewer" data-family="glass" aria-label="Interactive pressed-baffle geometry comparison"><p>Enable JavaScript for interactive 3D, or <a href="/seankim/flask-mixing/geometry/duran_geometry_comparison.png">view the pressed-baffle geometry comparison image</a>.</p></div>
+<h3 id="v-fold-baffles">V-fold baffles</h3>
+<div class="flask-viewer" data-family="plastic" aria-label="Interactive V-fold geometry comparison"><p>Enable JavaScript for interactive 3D, or <a href="/seankim/flask-mixing/geometry/biofil_geometry_comparison.png">view the V-fold geometry comparison image</a>.</p></div>
+<p>These interior-wall surfaces define the CFD domains. I omitted caps, threads and physical wall thickness. The cutaway is only a viewing tool; it does not change the geometry used in the simulations.</p>
+<h2 id="local-shear">Local shear</h2>
+<p>I calculated resolved equivalent viscous shear stress from the saved CFD velocity fields. The videos show this stress in pascals, with No baffles on the left and Four baffles on the right. Both panels use the same camera and color scale, and playback is at 0.5× speed.</p>
+<h3 id="pressed-baffles-1">Pressed baffles</h3>
+<figure class="research-video" id="pressed-shear-video">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="RNKOYUYAx-4" data-youtube-title="Pressed-baffle flasks: local shear | CFD">
+    <button type="button" class="youtube-player__button" aria-label="Play Resolved local shear in pressed flask models: no baffles on the left and four pressed baffles on the right">
+      <img src="/seankim/flask-mixing/draft-2026-11-04/pressed_shear_plain_vs_baffled_poster.png" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+  <figcaption>Pressed pair, physical time 0–15.08 s. The colors show the viscous shear resolved by the saved CFD fields. <a href="/seankim/flask-mixing/draft-2026-11-04/pressed_shear_plain_vs_baffled.mp4">MP4</a> · <a href="https://www.youtube.com/watch?v=RNKOYUYAx-4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</figcaption>
+</figure>
+<h3 id="v-fold-baffles-1">V-fold baffles</h3>
+<figure class="research-video" id="v-fold-shear-video">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="8ltH4BbKbk4" data-youtube-title="V-fold flasks: local shear | CFD">
+    <button type="button" class="youtube-player__button" aria-label="Play Resolved local shear in V-fold flask models: no baffles on the left and four V-fold baffles on the right">
+      <img src="/seankim/flask-mixing/draft-2026-11-04/v_fold_shear_plain_vs_baffled_poster.png" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+  <figcaption>V-fold pair, physical time 0–11.24 s. Bright regions indicate stronger resolved shear; they are not predictions of cell damage. <a href="/seankim/flask-mixing/draft-2026-11-04/v_fold_shear_plain_vs_baffled.mp4">MP4</a> · <a href="https://www.youtube.com/watch?v=8ltH4BbKbk4" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</figcaption>
+</figure>
+<h2 id="calculated-surface-kla">Calculated surface kLa</h2>
+<p>I used my <a href="/seankim/projects/bioreactor-surface-gas-transfer/">surface oxygen-transfer model</a> to calculate the surface contribution to oxygen transfer. The videos show calculated surface kLa in h⁻¹. These are preliminary model estimates rather than experimentally validated measurements.</p>
+<p>I applied the model using local resolved dissipation on the liquid side of the CFD’s diffuse air–water interface. This changes the dissipation basis from the vessel average used in the published model, so both the spatial pattern and the integrated estimate are exploratory. Color appears only on the interface; the rest of the liquid is gray. I did not simulate oxygen concentration or gas-transfer resistance through the flask closure.</p>
+<h3 id="pressed-baffles-2">Pressed baffles</h3>
+<figure class="research-video" id="pressed-local-transfer-video">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="v80xU6WvFfQ" data-youtube-title="Pressed-baffle flasks: calculated surface kLa | CFD">
+    <button type="button" class="youtube-player__button" aria-label="Play calculated surface kLa in pressed flask models: no baffles on the left and four pressed baffles on the right">
+      <img src="/seankim/flask-mixing/draft-2026-11-04/pressed_local_transfer_plain_vs_baffled_poster.png" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+  <figcaption>Pressed pair, physical time 0–15.08 s at half speed. Colors show calculated surface kLa on a shared scale. <a href="/seankim/flask-mixing/draft-2026-11-04/pressed_local_transfer_plain_vs_baffled.mp4">MP4</a> · <a href="https://www.youtube.com/watch?v=v80xU6WvFfQ" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</figcaption>
+</figure>
+<h3 id="v-fold-baffles-2">V-fold baffles</h3>
+<figure class="research-video" id="v-fold-local-transfer-video">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="V8lXnZm09T8" data-youtube-title="V-fold flasks: calculated surface kLa | CFD">
+    <button type="button" class="youtube-player__button" aria-label="Play calculated surface kLa in V-fold flask models: no baffles on the left and four V-fold baffles on the right">
+      <img src="/seankim/flask-mixing/draft-2026-11-04/v_fold_local_transfer_plain_vs_baffled_poster.png" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+  <figcaption>V-fold pair, physical time 0–11.24 s at half speed. Calculated surface kLa is sensitive to interface thickness and mesh resolution. <a href="/seankim/flask-mixing/draft-2026-11-04/v_fold_local_transfer_plain_vs_baffled.mp4">MP4</a> · <a href="https://www.youtube.com/watch?v=V8lXnZm09T8" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>.</figcaption>
+</figure>
+<h2 id="plain-vs-baffled-comparisons">Plain vs baffled comparisons</h2>
+<p>The upper row shows average shear in the liquid. In these preliminary simulations, both baffled models have higher average shear than their plain controls, with a larger change in the V-fold pair.</p>
+<p>The lower row shows calculated surface kLa. Both baffled models have higher values than their plain controls, with a larger increase in the pressed pair. Each comparison pairs the baffled flask with its matching plain flask.</p>
+<figure class="xdr-figure" id="shear-transfer-comparison">
+  <a href="/seankim/flask-mixing/draft-2026-11-04/flask_shear_transfer_comparison.svg?v=ebbb3a6de378" target="_blank" rel="noopener noreferrer" aria-label="Open the shear and calculated surface kLa comparison bars at full size">
+    <img src="/seankim/flask-mixing/draft-2026-11-04/flask_shear_transfer_comparison.svg?v=ebbb3a6de378" alt="Two rows of paired bars compare average liquid shear stress and calculated surface kLa for plain and four-baffle models in the pressed and V-fold flask families." loading="lazy" decoding="async">
+  </a>
+  <figcaption>Average liquid shear stress (top, Pa) and calculated surface kLa (bottom, h⁻¹). Gray bars represent plain flasks; blue bars represent flasks with four baffles. <a href="/seankim/flask-mixing/draft-2026-11-04/flask_shear_transfer_comparison.png?v=d07a590c43ee">Download PNG</a> · <a href="/seankim/flask-mixing/draft-2026-11-04/comparison.csv">Comparison data</a>.</figcaption>
+</figure>
+<h2 id="surface-concentration-videos">Surface concentration videos</h2>
+<p>These videos follow the initial tracer tag as shaking starts, with No baffles on the left and Four baffles on the right at matching physical times. Playback is at 0.5× speed. Color shows tracer concentration divided by its uniform reference: 0 is blue, 1 is off-white and 2 is red. Values above 2 remain red, although the initial tagged region is approximately 60 times the uniform reference.</p>
+<p>The videos show the liquid surface. I used the full liquid volume to calculate mixing times, because a uniform-looking surface can still hide concentration differences inside the flask.</p>
+<h3 id="pressed-baffles-3">Pressed baffles</h3>
+<figure class="research-video" id="duran-mixing-video">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="3zvR3yYa11w" data-youtube-title="Pressed-baffle geometry mixing: no baffles vs four pressed baffles | CFD">
+    <button type="button" class="youtube-player__button" aria-label="Play pressed-baffle geometry startup tracer mixing: no baffles on the left and four pressed baffles on the right">
+      <img src="/seankim/flask-mixing/duran_poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+  <figcaption>Physical time 0–3.24 s, shown in 6.56 s at half speed. The panels share a camera and concentration scale. <a href="/seankim/flask-mixing/duran_plain_vs_baffled.mp4">MP4</a> · <a href="/seankim/flask-mixing/duran_plain_vs_baffled.webm">WebM</a> · <a href="https://www.youtube.com/watch?v=3zvR3yYa11w" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figcaption>
+</figure>
+<h3 id="v-fold-baffles-3">V-fold baffles</h3>
+<figure class="research-video" id="biofil-mixing-video">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="dXgKskhZURg" data-youtube-title="V-fold geometry mixing: no baffles vs four V-fold baffles | CFD">
+    <button type="button" class="youtube-player__button" aria-label="Play V-fold geometry startup tracer mixing: no baffles on the left and four V-fold baffles on the right">
+      <img src="/seankim/flask-mixing/biofil_poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+  <figcaption>Physical time 0–2.88 s, shown in 5.84 s at half speed. The V-fold geometry's plain control uses the completed recovered scalar run. <a href="/seankim/flask-mixing/biofil_plain_vs_baffled.mp4">MP4</a> · <a href="/seankim/flask-mixing/biofil_plain_vs_baffled.webm">WebM</a> · <a href="https://www.youtube.com/watch?v=dXgKskhZURg" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></figcaption>
+</figure>
+<h2 id="whole-volume-mixing-onsets">Whole-volume mixing onsets</h2>
+<p>I define t95 and t99 as the first saved times when 95% or 99% of the liquid volume lies within ±5% of the fixed-dose uniform concentration.</p>
+<div class="xdr-experiment-plan xdr-data-table xdr-numeric-table" role="region" aria-label="Preliminary whole-volume tracer mixing onsets and saved run endpoints" tabindex="0">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Model</th><th>Baffles</th><th align="right">t95, s</th><th align="right">t99, s</th><th align="right">Saved stop, s</th></tr></thead><tbody><tr><td>Pressed-baffle geometry</td><td>None</td><td align="right">2.48</td><td align="right">2.72</td><td align="right">3.72</td></tr><tr><td>Pressed-baffle geometry</td><td>Four pressed</td><td align="right">2.16</td><td align="right">2.24</td><td align="right">3.24</td></tr><tr><td>V-fold geometry</td><td>None</td><td align="right">2.44</td><td align="right">2.76</td><td align="right">3.76</td></tr><tr><td>V-fold geometry</td><td>Four V-folds</td><td align="right">1.80</td><td align="right">1.88</td><td align="right">2.88</td></tr></tbody></table>
+</div>
+<figure class="xdr-figure" id="mixing-progress-graph">
+  <a href="/seankim/flask-mixing/mixing_comparison.svg?v=b70404a3fddd" target="_blank" rel="noopener noreferrer" aria-label="Open the whole-volume mixing progress graph at full size">
+    <img src="/seankim/flask-mixing/mixing_comparison.svg?v=b70404a3fddd" alt="Mixing curves for all four flask cases: concentration variation above and the percentage of liquid within 5 percent of the uniform reference below." width="1596" height="1444" loading="lazy" decoding="async">
+  </a>
+  <figcaption>Mixing after shaking starts, using 60 mL water at 125 rpm, a 25 mm orbit diameter and 36.5 °C. The upper panel shows concentration variation (CoV = coefficient of variation); lower values mean more uniform mixing. The lower panel shows the percentage of liquid within ±5% of the uniform reference, calculated as initial tracer inventory divided by current liquid volume. Dashed curves are plain controls; solid curves have four baffles. I calculated these preliminary results by transporting the tracer through the previously saved CFD flow fields. The table above lists t95 and t99. <a href="/seankim/flask-mixing/mixing_comparison.png?v=08c72ba50c31">Download PNG</a>.</figcaption>
+</figure>
+<p>In these models, adding four pressed baffles shortened t99 by 17.6% relative to the matching plain flask. Four V-fold baffles shortened it by 31.9% relative to their plain control.</p>
+<p>The two flask families also have different body shapes, so I cannot attribute the difference between families to baffle profile alone.</p>
+<h2 id="sneak-peek-what-im-working-on">Sneak peek: what I’m working on</h2>
+<p>I’m preparing stirred-bioreactor models to extend this work beyond shake flasks. These five-second previews show the shafts and impellers rotating at an illustrative 60 rpm. They are geometry animations, ahead of the flow and mixing studies. Each video pairs a vessel overview on the left with an impeller detail on the right.</p>
+<h3 id="ambr-15">ambr 15</h3>
+<figure class="research-video" id="ambr15-impeller-preview">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="PrsU_MnOX-M" data-youtube-title="ambr 15 impeller rotation | CAD preview">
+    <button type="button" class="youtube-player__button" aria-label="Play Supplied ambr 15 project geometry with its shaft and impeller rotating: vessel overview on the left and impeller detail on the right">
+      <img src="/seankim/bioreactor-preview/ambr15_poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+</figure>
+<h3 id="ambr-250">ambr 250</h3>
+<figure class="research-video" id="ambr250-impeller-preview">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="FWAqatsLyxU" data-youtube-title="ambr 250 mammalian impeller rotation | CAD preview">
+    <button type="button" class="youtube-player__button" aria-label="Play Supplied ambr 250 project geometry with its shaft and impeller assembly rotating: vessel overview on the left and impeller detail on the right">
+      <img src="/seankim/bioreactor-preview/ambr250_poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+</figure>
+<h3 id="glass-stirred-bioreactor">Glass stirred bioreactor</h3>
+<figure class="research-video" id="glass-impeller-preview">
+  <div class="youtube-player youtube-player--widescreen" data-youtube-id="GOw6ksUTgXU" data-youtube-title="Glass bioreactor impeller rotation | CAD preview">
+    <button type="button" class="youtube-player__button" aria-label="Play Glass stirred bioreactor geometry with its shaft and three-blade impeller rotating: vessel overview on the left and impeller detail on the right">
+      <img src="/seankim/bioreactor-preview/glass_vessel_poster.jpg" alt="" loading="lazy" decoding="async" width="1920" height="1080">
+      <span class="youtube-player__play" aria-hidden="true">▶</span>
+    </button>
+  </div>
+</figure>  </div>  </article> </main><footer class="footer"> <span class="body-xs">© 2026 Sean Kim</span> <div class="footer-actions"> <a href="/seankim/copyright/">Copyright &amp; reuse</a> <a href="/seankim/privacy/">Privacy</a> <a href="mailto:bk525@cornell.edu">Contact</a> <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch color theme"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-sun">
+	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+	<path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+	<path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+</svg></svg><span>Theme</span></button> </div> </footer></div></div> </body></html> <script type="module" src="/seankim/_astro/BaseDetail.astro_astro_type_script_index_0_lang.DfDGmDiM.js"></script>
