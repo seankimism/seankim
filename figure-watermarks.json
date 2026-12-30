@@ -1,7 +1,7 @@
 {
   "version": "sean-kim-model-figure-v4",
   "attribution": "Sean Kim · seankimism.github.io/seankim",
-  "scope": "Original modeling figures; excludes published-paper illustrations, portraits and video posters",
+  "scope": "Original modeling figures and homepage clips with stills. Excludes published-paper illustrations, portraits and video posters.",
   "files": {
     "agitation-thermal/figures/ambr250_200ml_10s_sensitivity_time_series.svg": {
       "source_sha256": "49fee13d52a461454d194cd83b74f6ebd89d6b20e58c7a3d63195904255862e2",
@@ -392,6 +392,51 @@
       "source_sha256": "da966639870adc630127d5bb9eea306eb4f6c727c66e13d8f6518b5ec85056e9",
       "sha256": "08c512813e6fe116a107e4e3136e6e68a0ae203b0ca2d98dac73b7e91b21478c",
       "bytes": 66394
+    },
+    "home-reel/ambr15-velocity-still.jpg": {
+      "source_sha256": "f3b4614f1b99bdb05b5fd297355d2184af195eec76946210b40479776fec8f7d",
+      "sha256": "8a71d0a1e56bb45bd739549c1601f2044c1bc33781b17b39a9d19a6785626b4c",
+      "bytes": 112022
+    },
+    "home-reel/ambr15-velocity.gif": {
+      "source_sha256": "fd66f8aa3978a13cb308a4f7a5a8b9187a11b1fd8d5bf9415640ec31ec15c7ff",
+      "sha256": "d0a82589d2dcc722d6f4ab24340812cb2b29812f69f682e1b068fc252dfc40da",
+      "bytes": 5863042
+    },
+    "home-reel/ambr15-velocity.webp": {
+      "source_sha256": "892b67fbbd4b1203372376dd1a17dda82dcd21ed745806477af3bd384c8a9bc7",
+      "sha256": "14b01617dc1ab5b6404876e86a13467e94ce35f8ffa7ce2f7c838bebee48d208",
+      "bytes": 2364370
+    },
+    "home-reel/flask-mixing-still.jpg": {
+      "source_sha256": "6f02f8c981e53228075695a5f82bab5070755cb202be37af902e3654b15f9345",
+      "sha256": "7f63746d20bc5544d36dea725efb7ec916b749676fb24ec9fb25f5acd9ed25b5",
+      "bytes": 38683
+    },
+    "home-reel/flask-mixing.gif": {
+      "source_sha256": "f08f054a07be04bdce5765688630e1be0733f09264831a8ba99c84887a1498d5",
+      "sha256": "501ab68dda871f8262916da47a322d200371a1f4c171b117038847d176957e23",
+      "bytes": 1906598
+    },
+    "home-reel/flask-mixing.webp": {
+      "source_sha256": "66f3f7f21772c824a4f347341a14b8621a0cbe9e10487eaad0c2e28b0471d544",
+      "sha256": "49a8a99874e21595aa3b8342a357c5b5bc58323b4cd6ffefc2feec443bcf2926",
+      "bytes": 325084
+    },
+    "home-reel/sample4-compression-still.jpg": {
+      "source_sha256": "13bfc85499a10fe26ddfc1371fc16ce6e98b07dee80e6f9cdc6ccd015a614a5a",
+      "sha256": "2ace069521b5072623fcefd5c9fdd76bd46d606e154c9bcfaaa3c5a78a527d85",
+      "bytes": 129152
+    },
+    "home-reel/sample4-compression.gif": {
+      "source_sha256": "9b9ef6890e2a5d277069a393f70a41fed554ca235febeae3da45f6669b06550b",
+      "sha256": "2665d5d792741616aef7b1e7c4819a04f39c0d67ac75ccc79aadf6603889e147",
+      "bytes": 10770502
+    },
+    "home-reel/sample4-compression.webp": {
+      "source_sha256": "605e6e924b84db0ab4d795f81501a162437c2fdcedb4b6cb4e7ba9987a8ed5e0",
+      "sha256": "3a20c3ab6bfb00277a94342b4c333c6cc5aaf9648de4636bdcafbf813f4b4a97",
+      "bytes": 1809098
     },
     "mixing/shared_circulation_factor_parity.png": {
       "source_sha256": "b6996e2fb107fe2cd68472eb7492b3d185a9f00507f9359dffd517e0168e7b68",

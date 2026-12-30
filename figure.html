@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Figure | Sean Kim</title>
+  <link rel="stylesheet" href="./content-protection.css">
+</head>
+<body class="figure-page">
+  <button type="button" aria-pressed="false" aria-label="Show figure at full size">
+    <img alt="Figure" draggable="false">
+  </button>
+  <script type="module">
+    import {isFigure} from './content-protection.js';
+    const params = new URLSearchParams(location.hash.slice(1));
+    const image = document.querySelector('img');
+    const button = document.querySelector('button');
+    let url;
+    try { url = new URL(params.get('src') || '', location.href); } catch {}
+    if (url && isFigure(url)) {
+      image.alt = params.get('alt') || 'Figure';
+      image.src = url.href;
+      button.addEventListener('click', () => {
+        const zoom = button.getAttribute('aria-pressed') === 'false';
+        button.setAttribute('aria-pressed', String(zoom));
+        button.setAttribute('aria-label', zoom ? 'Fit figure to window' : 'Show figure at full size');
+      });
+    } else {
+      location.replace('./');
+    }
+  </script>
+</body>
+</html>

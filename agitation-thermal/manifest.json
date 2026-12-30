@@ -10,8 +10,8 @@
   "local_video_count": 0,
   "artifacts": {
     "bolus/ambr250.html": {
-      "sha256": "3e769ccccd8d4ef83cdc136728395ba8d51a074da7248388e747d9d33492219c",
-      "bytes": 3851
+      "sha256": "e0f659ccf70b1b78f793bc6309fb6c5b32d1a7ec6c258214eab55d9f7327ed9e",
+      "bytes": 3975
     },
     "bolus/posters/ambr250_fixed_rpm_three_boluses.png": {
       "sha256": "09a87c82dd7fd04ced514b8bdad19e3b71f263fbdb6a9f12fdbcf44ef901b85f",
@@ -22,28 +22,28 @@
       "bytes": 155322
     },
     "bolus/xdr2000.html": {
-      "sha256": "575c6bd8e4827c47aca319728db5cada357d702fd8695a3989bfb19bff41bd1e",
-      "bytes": 3853
+      "sha256": "94bcc63d95275166e51a0187e2a84daa704cf1c3342aa6b5824cd6e82d876fcc",
+      "bytes": 3977
     },
     "continuous/ambr250.html": {
-      "sha256": "6b7fb330574a93f012f4453cec5e279563fda90f015fe638a26cef4b235df32c",
-      "bytes": 3572
+      "sha256": "1a0ec120172cd2369c2348121d6087cb387057ab2038d9a5fde4fa7c797ab184",
+      "bytes": 3696
     },
     "continuous/posters/ambr250_agitation_on_top_feed.png": {
       "sha256": "e04c0e3e0149e2e2ba0b97f45a054acdef9ca1d66d268234995746a97357546c",
       "bytes": 169462
     },
     "controlled/ambr250.html": {
-      "sha256": "4154a15bfbd3ddb2a484214b07b2e012ce30abb69c1e918fca89538a8f01720e",
-      "bytes": 4572
+      "sha256": "942b22003e8ccfc0e9f95c25887534f4b2b8d03e241adfac0851fe318552ff58",
+      "bytes": 4696
     },
     "controlled/applikon3l.html": {
-      "sha256": "3830c1a6ed537dffc54c183b9063f862e9e35c742a082e62f37c2f67765a5d97",
-      "bytes": 4658
+      "sha256": "c3b217dd948dab939f2b22732630627cc62c944f5fdebe0b8e0ff100730d86bd",
+      "bytes": 4782
     },
     "controlled/index.html": {
-      "sha256": "f0017ad18bc62868778745c3722757a15ff2e5b9e511d92c93f7bd74b8a490fb",
-      "bytes": 8759
+      "sha256": "532601d71d7e8e4548e17792091fc2f4173a0403102965ba0d773ecf626e0ac5",
+      "bytes": 8883
     },
     "controlled/posters/ambr250_10s.png": {
       "sha256": "fc881ca524fc2510a545257cf9bbcf0ad9a307085b1cf3ee5fd7b1c99d01a0ad",
@@ -70,8 +70,8 @@
       "bytes": 279858
     },
     "controlled/xdr2000.html": {
-      "sha256": "1e7d2b6f41242c2cc80d7404ad5084bfed1f088416c4f3e4945052d67d307de5",
-      "bytes": 4624
+      "sha256": "35075b61b844a609aea401355def37940466112ca3dd124cacf40c26eb249674",
+      "bytes": 4748
     },
     "figures/ambr250_200ml_10s_sensitivity_time_series.svg": {
       "sha256": "ddf2b034ea1ef62f51ae45a2dfeb9594e9aa9bd1f2f6017bb2d263f748559ee8",
@@ -154,16 +154,16 @@
       "bytes": 139193
     },
     "fixed/ambr250.html": {
-      "sha256": "d9c589c58d9d3862465314aa1e625a579810ee64fbb869756ed5977168a5d588",
-      "bytes": 4576
+      "sha256": "6c6ae62f7ef092bc1276c7acd282949edb417593b215e1b0adfd468c7f8e6d46",
+      "bytes": 4700
     },
     "fixed/applikon3l.html": {
-      "sha256": "94668474e0eb445e192df16d6ad46fc53a255f01c42b1119c07d2851419e45f0",
-      "bytes": 4662
+      "sha256": "3be9661a6aa8e0857096b5a71cb55a0462e20b022804a5708b3800b3253c0620",
+      "bytes": 4786
     },
     "fixed/index.html": {
-      "sha256": "5ab8e3918656c4ec55f8102bf529ef86e7d855be930a725a830124e84314ea19",
-      "bytes": 8767
+      "sha256": "64f275a44275646eb02b7c1b05294209e62cefabfe1d6bc22848de596efe58d2",
+      "bytes": 8891
     },
     "fixed/posters/ambr250_10s.png": {
       "sha256": "7e852f4572d6727fbf7114b6af6b850878fb2d17b673de6bf9480c435ef87c2e",
@@ -190,15 +190,15 @@
       "bytes": 279842
     },
     "fixed/xdr2000.html": {
-      "sha256": "2783e6d17be74214e569b7d0dae2a1f70f42ac4da3e6100cdc7817f19ef00a61",
-      "bytes": 4628
+      "sha256": "63801fe71b7888dc0697f96fe787c21c77a709e57856adceb64fc977aa800c04",
+      "bytes": 4752
     },
     "index.html": {
-      "sha256": "0f8a92f88bb8de52443a79eb46263b71dccc17ae909e85f626037d9985a27df3",
-      "bytes": 14312
+      "sha256": "c839d9850838d61140364a540761817f51a5fa2b834478288d77efa50b708045",
+      "bytes": 14430
     }
   },
-  "artifact_bytes": 8727634,
+  "artifact_bytes": 8729116,
   "youtube_videos": [
     {
       "source_media_path": "bolus/animations/ambr250_fixed_rpm_three_boluses.mp4",

@@ -6,7 +6,7 @@
   "vessels": [
     {
       "id": "applikon3l",
-      "volume_l": 2.0,
+      "volume_l": 2,
       "band_count": 50,
       "frames": {
         "controlled": 1441,
@@ -28,7 +28,7 @@
     },
     {
       "id": "xdr2000",
-      "volume_l": 1500.0,
+      "volume_l": 1500,
       "band_count": 184,
       "frames": {
         "controlled": 193,
@@ -41,8 +41,8 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 94427,
-      "sha256": "b63dd8d75b7658613bc3a674542d02a12f98ce9273be3b98462c92e852fe997b"
+      "bytes": 94545,
+      "sha256": "fb55be45cef861bafa0f8b001c3e44056822a5779327e9a1c2cf10555350d570"
     },
     {
       "path": "bench-loader.js",
