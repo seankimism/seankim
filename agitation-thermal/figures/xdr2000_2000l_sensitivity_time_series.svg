@@ -14,7 +14,7 @@
      </cc:Agent>
     </dc:creator>
    </cc:Work>
-  </rdf:RDF>
+  <rdf:Description xmlns:dc="http://purl.org/dc/elements/1.1/" rdf:about=""><dc:rights>Copyright Sean Kim | https://seankimism.github.io/seankim/</dc:rights></rdf:Description></rdf:RDF>
  </metadata>
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
